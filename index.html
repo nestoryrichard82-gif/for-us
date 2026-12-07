@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FOR-US MARKETPLACE</title>
+<style>
+    * { box-sizing: border-box; font-family: system-ui, Arial; }
+  body { margin: 0; background: #f2f2f2; }
+  .top { background: #0a3d1a; color: #fff; padding: 10px; text-align: center; }
+  .top button, .cats button, .chip { border: 0; padding: 8px 14px; border-radius: 20px; font-weight: 700; margin: 3px; cursor: pointer; background: #fff; }
+  .cats { display: flex; flex-wrap: wrap; justify-content: center; background: #fff; padding: 8px; }
+  .cats button { border: 1px solid #ddd; }
+  .cats button.active, .chip.active { background: #00a651; color: #fff; }
+  .gereji-btn { background: #1a1a1a !important; color: #ffcc00 !important; border: 2px solid #ffcc00 !important; }
+  .vifaa-btn { background: #ff9800 !important; color: #fff !important; }
+  .godauni-btn { background: #8e24aa !important; color: #fff !important; }
+  .header { background: #00a651; color: #fff; text-align: center; padding: 14px; cursor: pointer; }
+  .header h1 { margin: 0; }
+  .live-bar { background: #000; color: #fff; text-align: center; padding: 8px; font-size: 13px; font-weight: 800; }
+  .wrap { max-width: 600px; margin: auto; padding: 10px; }
+  .card { background: #fff; border: 2px solid #b7e5c8; border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { border: 1px solid #00a651; }
+  input, select, textarea { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #ddd; margin-bottom: 10px; font-size: 15px; }
+  label { font-weight: 700; display: block; margin-bottom: 5px; }
+  .btn-green, .btn-yellow, .btn-red { width: 100%; padding: 13px; border: 0; border-radius: 25px; font-weight: 800; font-size: 15px; cursor: pointer; }
+  .btn-green { background: #00a651; color: #fff; }
+  .btn-yellow { background: #ffcc00; }
+  .btn-red { background: #ff4444; color: #fff; }
+  .ad { background: #fff; border-radius: 12px; padding: 14px; margin-bottom: 10px; border: 1px solid #eee; }
+  .ad-img { width: 100%; border-radius: 12px; margin-top: 10px; max-height: 300px; object-fit: cover; display: block; }
+  .flex { display: flex; gap: 8px; }
+  .flex button { flex: 1; padding: 11px; border: 0; border-radius: 10px; font-weight: 700; cursor: pointer; }
+  .call { background: #00a651; color: #fff; }
+  .nego { background: #e8f5e9; }
+  .fomu { display: none; background: #f9fffb; border: 2px dashed #00a651; border-radius: 12px; padding: 12px; margin-top: 10px; }
+  .fomu.open { display: block; }
+  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.85); z-index: 999; align-items: center; justify-content: center; padding: 16px; }
+  .modal.open { display: flex; }
+  .modal-box { background: #fff; width: 100%; max-width: 420px; border-radius: 16px; padding: 20px; max-height: 92vh; overflow: auto; }
+  .picha-box { background: #e8f5e9; border: 2px dashed #00a651; border-radius: 10px; padding: 10px; margin-bottom: 10px; text-align: center; }
+  .picha-preview { width: 100%; border-radius: 10px; margin-top: 8px; max-height: 200px; object-fit: cover; display: none; }
+  .mahali-box { background: #fff3cd; border: 2px solid #ffcc00; border-radius: 10px; padding: 10px; margin-bottom: 10px; }
+  .vifaa-box { background: #fff3e0; border: 2px solid #ff9800; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+  .godauni-box { background: #f3e5f5; border: 2px solid #8e24aa; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+  .gereji-card { background: #1a1a1a; color: #fff; border: 2px solid #ffcc00; border-radius: 14px; padding: 16px; margin-bottom: 12px; }
+  .gereji-card h3 { color: #ffcc00; margin: 0 0 8px; }
+  .desk { background: #0a3d1a; color: #fff; border-radius: 12px; padding: 14px; text-align: center; margin-bottom: 12px; }
+  .desk a { color: #ffcc00; font-weight: 800; text-decoration: none; }
+  .admin-box { background: #fff3cd; border: 2px solid #ff9800; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+  .admin-card { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 10px; margin-bottom: 8px; }
+  .set-row { background: #f9f9f9; border: 1px solid #eee; border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+  .switch-row { display: flex; gap: 6px; margin-top: 8px; }
+  .switch-row button { flex: 1; padding: 10px; border: 0; border-radius: 10px; font-weight: 800; cursor: pointer; font-size: 13px; }
+  .btn-on { background: #00a651; color: #fff; }
+  .btn-off { background: #ff4444; color: #fff; }
+  .btn-on-inactive { background: #e0e0e0; color: #666; }
+  .btn-off-inactive { background: #e0e0e0; color: #666; }
+  .badge-on { background: #00a651; color: #fff; padding: 3px 8px; border-radius: 10px; font-size: 11px; font-weight: 800; }
+  .badge-off { background: #ff4444; color: #fff; padding: 3px 8px; border-radius: 10px; font-size: 11px; font-weight: 800; }
+  .badge-free { background: #ffcc00; padding: 3px 8px; border-radius: 10px; font-size: 11px; font-weight: 800; }
+  .pay-box { background: #fff3cd; border: 2px solid #ff9800; border-radius: 12px; padding: 14px; text-align: center; margin-bottom: 12px; }
+  .code-box { background: #e8f5e9; border: 2px dashed #00a651; border-radius: 12px; padding: 14px; text-align: center; margin-bottom: 12px; }
+  .code-big { font-size: 30px; font-weight: 900; letter-spacing: 3px; color: #00a651; }
+  .admin-head { background: #fff3cd; border: 2px solid #ffcc00; border-radius: 14px; padding: 12px; text-align: center; margin-bottom: 12px; }
+  .admin-head h2 { color: #d32f2f; margin: 0; }
+  .tuma-wote { background: #fff; border: 2px solid #ff4444; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+  .tuma-wote h3 { color: #d32f2f; margin: 0 0 8px; }
+  .malipo-card { background: #fff; border-radius: 12px; padding: 12px; margin-bottom: 10px; border: 1px solid #eee; }
+  .malipo-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .toggle-on { background: #00a651; color: #fff; border: 0; padding: 8px 18px; border-radius: 20px; font-weight: 800; cursor: pointer; }
+  .toggle-off { background: #ff4444; color: #fff; border: 0; padding: 8px 18px; border-radius: 20px; font-weight: 800; cursor: pointer; }
+  .bei-row { display: flex; gap: 8px; align-items: center; background: #fff; border-radius: 10px; padding: 10px; margin-bottom: 8px; }
+  .bei-row input { flex: 1; margin: 0; text-align: center; font-weight: 700; }
+  .btn-bure { background: #ffcc00; border: 0; padding: 10px 14px; border-radius: 20px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+  .btn-bure.active-bure { background: #00a651; color: #fff; }
+  .btn-lipia-label { background: transparent; border: 0; font-weight: 800; cursor: pointer; }
+  .gereji-admin { background: #1a1a1a; color: #fff; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+  .gereji-admin h3 { color: #ffcc00; margin: 0 0 10px; }
+  .gereji-admin input[type=file] { background: #fff; color: #000; }
+  .block-box { background: #e8f5e9; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+  footer { background: #0a3d1a; color: #fff; text-align: center; padding: 14px; font-size: 13px; }
+  footer a { color: #ffcc00; text-decoration: none; }
+  /* ADMIN IMEFICHWA KABISA - HAKUNA ANAYEIONA */
+  #sec-ADMIN { display: none !important; }
+  #sec-ADMIN.admin-unlocked { display: block !important; }
+  #adminTabBtn { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="live-bar">🟢 LIVE - <span id="freeBadgeTop">🎁 SASA NI FREE</span></div>
+
+<div class="top">
+  <span data-i18n="lughatitle">🌍 LUGHA:</span> <button id="btnSw" onclick="badiliLugha('sw')">KISWAHILI</button> <button id="btnEn" onclick="badiliLugha('en')">ENGLISH</button> <button onclick="funguaReg()" data-i18n="jisajili">📝 JISAJILI</button>
+</div>
+
+<div class="header" onclick="bonyezaLogo()">
+  <h1>⚡ FOR-US</h1><p>MARKETPLACE</p>
+  <small data-i18n="karibu">Karibu FOR-US - Sokoni Kwako - Bei Nzuri Kila Siku</small>
+  <div style="margin-top:8px;font-size:13px;background:rgba(0,0,0,.2);padding:8px;border-radius:10px">
+    📞 FOR-US DESK: <a href="tel:0654691032" style="color:#fff;font-weight:800">0654 691 032</a> |
+    📧 <a href="mailto:forus1216@gmail.com" style="color:#fff;font-weight:800">forus1216@gmail.com</a>
+  </div>
+</div>
+
+<div id="tangazoWoteBar" style="display:none;background:#d32f2f;color:#fff;text-align:center;padding:10px;font-weight:800">📢 <span id="tangazoWoteText"></span></div>
+
+<div class="cats">
+  <button onclick="showSec('SOKONI',this)" class="active" data-i18n="sokoni">🌾 SOKONI</button>
+  <button onclick="showSec('VIFAA',this)" class="vifaa-btn" data-i18n="vifaa">🚜 VIFAA</button>
+  <button onclick="showSec('GODAUNI',this)" class="godauni-btn" data-i18n="godauni">🏭 GODAUNI</button>
+  <button onclick="showSec('HUDUMA',this)" data-i18n="huduma">🛠️ HUDUMA</button>
+  <button onclick="showSec('MADUKA',this)" data-i18n="maduka">🏪 MADUKA</button>
+  <button onclick="showSec('ODA',this)" data-i18n="oda">📦 ODA</button>
+  <button onclick="showSec('USAFIRI',this)" data-i18n="usafiri">🚐 USAFIRI</button>
+  <button onclick="showSec('HOTELI',this)" data-i18n="hoteli">🏨 HOTELI</button>
+  <button onclick="showSec('GEREJI',this)" class="gereji-btn" data-i18n="gereji">🔧 GEREJI ⭐</button>
+  <button onclick="showSec('KUHUSU',this)" style="background:#e3f2fd;border:2px solid #2196f3" data-i18n="mission">🎯 MISSION & VISION</button>
+  <button onclick="showSec('SETTING',this)" style="background:#e8f5e9;border:2px solid #00a651" data-i18n="setting">⚙️ SETTING</button>
+  <!-- ADMIN BUTTON IMEFICHWA - HAKUNA ANAYEIONA -->
+  <button id="adminTabBtn" onclick="showSec('ADMIN',this)" style="display:none !important">🔐 ADMIN</button>
+</div>
+
+<div class="wrap">
+  <div class="desk"><b data-i18n="desk">☎️ FOR-US DESK - WASILIANA NASI</b><br>📞 <a href="tel:0654691032">0654 691 032</a> | 📧 <a href="mailto:forus1216@gmail.com">forus1216@gmail.com</a><br><small data-i18n="desk2">Ukiwa Na Shida, Tupigie Au Tutumie Email - Tunajibu Haraka!</small></div>
+
+  <!-- ADMIN - SIRI KABISA - HAONEKANI KWA WATU WENGINE -->
+  <div id="sec-ADMIN">
+    <div class="admin-head">
+      <h2 data-i18n="upoAdmin">👑 UPO KAMA ADMIN</h2>
+      <p style="margin:4px 0 0;font-size:13px" data-i18n="karibuAdmin">Karibu Admin! Hapa Ndipo Unapodhibiti Yote.</p>
+      <p style="font-size:12px;color:#666">🔒 Ukurasa Huu Ni Wa Admin Pekee - Wengine Hawaoni</p>
+      <button class="btn-red" onclick="tokaAdmin()" style="margin-top:8px" data-i18n="tokaAdmin">🚪 TOKA ADMIN</button>
+    </div>
+    <div class="tuma-wote">
+      <h3 data-i18n="tumaWote">📢 TUMA TANGAZO KWA WOTE</h3>
+      <textarea id="tangazoWoteInput" rows="3" data-i18n-ph="andikaUjumbe" placeholder="Andika ujumbe..."></textarea>
+      <div style="text-align:center"><button class="btn-green" style="width:auto;padding:12px 30px" onclick="tumaTangazoKwaWote()" data-i18n="tumaBtn">📢 TUMA</button></div>
+      <div style="text-align:center;margin-top:6px"><button style="border:0;background:transparent;font-size:22px;cursor:pointer" onclick="futaTangazoKwaWote()">🗑️</button></div>
+    </div>
+    <div class="admin-box">
+      <h3 style="margin:0;color:#0a3d1a" data-i18n="adminMalipo">💰 ADMIN NDANI - MALIPO</h3>
+      <p style="font-size:13px;margin:6px 0">🟢 ON = Inaonekana Kwa Wateja &nbsp; 🔴 OFF = Haionekani</p>
+      <div class="malipo-card"><div class="malipo-top"><span>📱</span><button id="malipo1Btn" class="toggle-on" onclick="badiliMalipo(1)">🟢 ON</button></div><input id="malipo1_namba" placeholder="51729886" value="51729886"><input id="malipo1_jina" placeholder="Richard Nestory" value="Richard Nestory"></div>
+      <div class="malipo-card"><div class="malipo-top"><span>🧾</span><button id="malipo2Btn" class="toggle-on" onclick="badiliMalipo(2)">🟢 ON</button></div><input id="malipo2_namba" placeholder="12351654" value="12351654"><input id="malipo2_jina" placeholder="FOR-US Company" value="FOR-US Company"></div>
+      <div class="malipo-card"><div class="malipo-top"><span>📱</span><button id="malipo3Btn" class="toggle-off" onclick="badiliMalipo(3)">🔴 OFF</button></div><input id="malipo3_namba" placeholder="Jaza baadaye"><input id="malipo3_jina" placeholder="Jaza baadaye"></div>
+      <div class="malipo-card"><div class="malipo-top"><span>📱</span><button id="malipo4Btn" class="toggle-off" onclick="badiliMalipo(4)">🔴 OFF</button></div><input id="malipo4_namba" placeholder="Jaza baadaye"><input id="malipo4_jina" placeholder="Jaza baadaye"></div>
+      <button class="btn-green" onclick="hifadhiMalipo()" data-i18n="hifadhiMalipo">💾 HIFADHI MALIPO</button>
+      <h4 style="margin:12px 0 6px">🤖 CODE Zilizotengenezwa Na SYSTEM</h4>
+      <div id="adminCodeList">Inapakia...</div>
+    </div>
+    <div class="admin-box">
+      <h3 style="margin:0;color:#0a3d1a" data-i18n="beiKila">💰 BEI KWA KILA SEHEMU - BURE / LIPIA</h3>
+      <p style="font-size:13px" data-i18n="beiMaelezo">Bonyeza BURE = Sehemu Hiyo Inakuwa Bure &nbsp; Bonyeza Tena = Inarudi LIPIA</p>
+      <div class="bei-row"><span>🌾</span><input id="bei_sokoni" type="number" value="1000"><button id="bure_sokoni" class="btn-bure" onclick="badiliBure('sokoni')" data-i18n="bure">🎁 BURE</button></div>
+      <div style="padding:0 0 8px 10px"><button class="btn-lipia-label" onclick="badiliBure('sokoni')" data-i18n="lipia">💰 LIPIA</button> <span id="hali_sokoni" style="font-size:12px">Sasa: BURE</span></div>
+      <div class="bei-row"><span>🚜</span><input id="bei_vifaa" type="number" value="5000"><button id="bure_vifaa" class="btn-bure" onclick="badiliBure('vifaa')" data-i18n="bure">🎁 BURE</button></div>
+      <div style="padding:0 0 8px 10px"><button class="btn-lipia-label" onclick="badiliBure('vifaa')" data-i18n="lipia">💰 LIPIA</button> <span id="hali_vifaa" style="font-size:12px">Sasa: BURE</span></div>
+      <div class="bei-row"><span>🏭</span><input id="bei_godauni" type="number" value="3000"><button id="bure_godauni" class="btn-bure" onclick="badiliBure('godauni')" data-i18n="bure">🎁 BURE</button></div>
+      <div style="padding:0 0 8px 10px"><button class="btn-lipia-label" onclick="badiliBure('godauni')" data-i18n="lipia">💰 LIPIA</button> <span id="hali_godauni" style="font-size:12px">Sasa: BURE</span></div>
+      <div class="bei-row"><span>🔧</span><input id="bei_huduma" type="number" value="2000"><button id="bure_huduma" class="btn-bure" onclick="badiliBure('huduma')" data-i18n="bure">🎁 BURE</button></div>
+      <div style="padding:0 0 8px 10px"><button class="btn-lipia-label" onclick="badiliBure('huduma')" data-i18n="lipia">💰 LIPIA</button> <span id="hali_huduma" style="font-size:12px">Sasa: BURE</span></div>
+      <div class="bei-row"><span>🏪</span><input id="bei_maduka" type="number" value="5000"><button id="bure_maduka" class="btn-bure" onclick="badiliBure('maduka')" data-i18n="bure">🎁 BURE</button></div>
+      <div style="padding:0 0 8px 10px"><button class="btn-lipia-label" onclick="badiliBure('maduka')" data-i18n="lipia">💰 LIPIA</button> <span id="hali_maduka" style="font-size:12px">Sasa: BURE</span></div>
+      <div class="bei-row"><span>📦</span><input id="bei_oda" type="number" value="1000"><button id="bure_oda" class="btn-bure" onclick="badiliBure('oda')" data-i18n="bure">🎁 BURE</button></div>
+      <div style="padding:0 0 8px 10px"><button class="btn-lipia-label" onclick="badiliBure('oda')" data-i18n="lipia">💰 LIPIA</button> <span id="hali_oda" style="font-size:12px">Sasa: BURE</span></div>
+      <div class="bei-row"><span>🚐</span><input id="bei_usafiri" type="number" value="1000"><button id="bure_usafiri" class="btn-bure" onclick="badiliBure('usafiri')" data-i18n="bure">🎁 BURE</button></div>
+      <div style="padding:0 0 8px 10px"><button class="btn-lipia-label" onclick="badiliBure('usafiri')" data-i18n="lipia">💰 LIPIA</button> <span id="hali_usafiri" style="font-size:12px">Sasa: BURE</span></div>
+      <div class="bei-row"><span>🏨</span><input id="bei_hoteli" type="number" value="5000"><button id="bure_hoteli" class="btn-bure" onclick="badiliBure('hoteli')" data-i18n="bure">🎁 BURE</button></div>
+      <div style="padding:0 0 8px 10px"><button class="btn-lipia-label" onclick="badiliBure('hoteli')" data-i18n="lipia">💰 LIPIA</button> <span id="hali_hoteli" style="font-size:12px">Sasa: BURE</span></div>
+      <button class="btn-green" onclick="hifadhiBeiKilaSehemu()" data-i18n="hifadhiBei">💾 HIFADHI BEI ZOTE</button>
+      <p style="font-size:13px"><span data-i18n="mudaFree">🎁 MUDA WA FREE: Siku</span> <b id="freeSasa">30</b> - <input id="admin_free" type="number" placeholder="30" style="width:80px;display:inline"> <button class="btn-green" style="width:auto;padding:8px 14px;display:inline" onclick="hifadhiFree()" data-i18n="hifadhi">HIFADHI</button></p>
+    </div>
+    <div class="gereji-admin">
+      <h3 data-i18n="pichaGereji">🔧 PICHA ZA GEREJI - ADMIN</h3>
+      <label data-i18n="pichaKuu">📸 Picha Kuu:</label><input type="file" id="picGerejiKuu" accept="image/*" onchange="chaguaPichaGereji(this,'kuu')">
+      <img id="prevGerejiKuu" class="picha-preview">
+      <label data-i18n="kuchonga">📸 Kuchonga:</label><input type="file" id="picGerejiKuchonga" accept="image/*" onchange="chaguaPichaGereji(this,'kuchonga')">
+      <img id="prevGerejiKuchonga" class="picha-preview">
+      <label data-i18n="welding">📸 Welding:</label><input type="file" id="picGerejiWelding" accept="image/*" onchange="chaguaPichaGereji(this,'welding')">
+      <img id="prevGerejiWelding" class="picha-preview">
+      <label data-i18n="mechanical">📸 Mechanical:</label><input type="file" id="picGerejiMech" accept="image/*" onchange="chaguaPichaGereji(this,'mech')">
+      <img id="prevGerejiMech" class="picha-preview">
+      <label data-i18n="spare">📸 Spare:</label><input type="file" id="picGerejiSpare" accept="image/*" onchange="chaguaPichaGereji(this,'spare')">
+      <img id="prevGerejiSpare" class="picha-preview">
+      <label data-i18n="videoGereji">🎥 Video Gereji:</label><input id="videoGereji" placeholder="https://youtube.com/...">
+      <button class="btn-green" style="background:#fff;color:#000" onclick="hifadhiVideoGereji()" data-i18n="hifadhiVideo">🎥 HIFADHI VIDEO</button>
+      <div style="text-align:center;margin-top:6px"><button style="border:0;background:#fff;padding:8px 18px;border-radius:10px;cursor:pointer" onclick="futaPichaGereji()">🗑️</button></div>
+    </div>
+    <div class="block-box">
+      <h3 style="margin:0" data-i18n="blockTitle">🚫 BLOCK / WASHA - ZIMA</h3>
+      <p id="blockedList" style="font-size:13px">Hakuna aliyeblockiwa</p>
+      <input id="block_namba" data-i18n-ph="blockPh" placeholder="Namba ya kubblock - 07...">
+      <button class="btn-red" onclick="blockNamba()" data-i18n="blockBtn">🚫 BLOCK NAMBA</button>
+      <div style="margin-top:10px">
+        <h4 style="margin:0 0 6px" data-i18n="washaHuduma">🔘 WATOA HUDUMA - WASHA / ZIMA</h4>
+        <div id="adminHudumaList">Inapakia...</div>
+        <h4 style="margin:10px 0 6px" data-i18n="washaTangazo">🔘 MATANGAZO - WASHA / ZIMA</h4>
+        <div id="adminAdsList">Inapakia...</div>
+        <h4 style="margin:10px 0 6px" data-i18n="washaWanunuzi">🔘 WANUNUZI - WASHA / ZIMA</h4>
+        <div id="adminBuyList">Inapakia...</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="sec-SOKONI">
+    <div class="card">
+      <h3 style="margin:0" data-i18n="sokoniTitle">🌾 SOKONI - MAZAO / MIFUGO</h3>
+      <div class="chip-row" id="ainaRow" style="margin-top:10px">
+        <button class="chip active" onclick="openFomu('MAZAO',this)" data-i18n="mazao">🌾 MAZAO - MPUNGA / MCHELE</button>
+        <button class="chip" onclick="openFomu('NAFAKA',this)" data-i18n="nafaka">🌽 NAFKA</button>
+        <button class="chip" onclick="openFomu('MIFUGO',this)" data-i18n="mifugo">🐄 MIFUGO</button>
+        <button class="chip" onclick="openFomu('VIWANJA',this)" data-i18n="viwanja">📐 VIWANJA</button>
+        <button class="chip" onclick="openFomu('MASHAMBA',this)" data-i18n="mashamba">🌱 MASHAMBA</button>
+      </div>
+      <div id="fomu-MAZAO" class="fomu open">
+        <label data-i18n="jinaMuuzaji">Jina La Muuzaji *</label><input id="jina" data-i18n-ph="jinaPh" placeholder="Jina kamili *">
+        <label data-i18n="simuLabel">Namba Ya Simu *</label><input id="simu" placeholder="07... *">
+        <label data-i18n="mbeguLabel">Mbegu Gani? *</label>
+        <select id="mbegu"><option>MPUNGA - KIENYEJI / KUBWA</option><option>MPUNGA - KISASA / NDOGO</option><option>MCHELE - SUPER</option><option>MCHELE - MIDO</option><option>MCHELE - KAWAIDA</option></select>
+        <label data-i18n="kiasiLabel">Kiasi *</label><input id="kiasi" placeholder="Mf: 500" type="number">
+        <label data-i18n="kipimoLabel">Chagua Kipimo *</label><select id="kipimo"><option value="kg">Kilogramu (Kg)</option><option value="tani">Tani (1 Tani = 1000 Kg)</option></select>
+        <label data-i18n="beiLabel">Bei Kwa Kg / Tani *</label><input id="bei" data-i18n-ph="beiPh" placeholder="Mf: 950 kwa Kg">
+        <div class="mahali-box"><label data-i18n="wapiLabel">📍 MPUNGA / MCHELE UPO WAPI? *</label><input id="godauni" data-i18n-ph="wapiPh" placeholder="Kijiji / Godauni liko wapi?"></div>
+        <label data-i18n="kijijiLabel">Kijiji Chako</label><input id="mahaliMazao" placeholder="Mf: Mang'ula">
+        <div class="picha-box"><b data-i18n="pichaBidhaa">📸 PICHA YA BIDHAA</b><br><input type="file" id="picMAZAO" accept="image/*" onchange="chaguaPicha(this,'MAZAO')" style="border:0"><img id="prevMAZAO" class="picha-preview"></div>
+        <input id="videoMAZAO" placeholder="🎥 Link Ya Video">
+        <button class="btn-green" onclick="tuma('MAZAO')" data-i18n="tumaTangazo">📤 TUMA TANGAZO + PICHA</button>
+      </div>
+      <div id="fomu-NAFAKA" class="fomu"><h3>🌽 FOMU YA NAFKA</h3><input id="nf_jina" placeholder="Jina *"><input id="nf_simu" placeholder="Simu *"><select id="nf_aina"><option>MAHINDI</option><option>MTAMA</option><option>MAHARAGE</option><option>SOYA</option><option>UFUTA</option><option>ALIZETI</option><option>KARANGA</option></select><input id="nf_kiasi" placeholder="Kiasi - Mf: 1000" type="number"><select id="nf_kipimo"><option>Kg</option><option>Tani</option></select><input id="nf_bei" placeholder="Bei Kwa Kg / Tani *"><input id="nf_mahali" placeholder="Iko wapi?"><button class="btn-green" style="background:#ff9800" onclick="tuma('NAFAKA')">🌽 TUMA NAFKA</button></div>
+      <div id="fomu-MIFUGO" class="fomu"><h3>🐄 FOMU YA MIFUGO</h3><input id="mf_jina" placeholder="Jina *"><input id="mf_simu" placeholder="Simu *"><select id="mf_aina"><option>NG'OMBE</option><option>MBUZI</option><option>KONDOO</option><option>KUKU</option><option>NGURUWE</option><option>ASALI</option><option>MAYAI</option></select><input id="mf_idadi" placeholder="Idadi ngapi?"><input id="mf_bei" placeholder="Bei *"><input id="mf_mahali" placeholder="Iko wapi?"><button class="btn-green" style="background:#9c27b0" onclick="tuma('MIFUGO')">🐄 TUMA MIFUGO</button></div>
+      <div id="fomu-VIWANJA" class="fomu"><h3>📐 VIWANJA</h3><input id="v_jina" placeholder="Jina *"><input id="v_simu" placeholder="Simu *"><input id="v_ukubwa" placeholder="Ukubwa - 20x30 *"><input id="v_bei" placeholder="Bei *"><input id="v_mahali" placeholder="Kiko wapi? *"><button class="btn-green" onclick="tuma('VIWANJA')">📤 TUMA KIWANJA</button></div>
+      <div id="fomu-MASHAMBA" class="fomu"><h3>🌱 MASHAMBA</h3><input id="sh_jina" placeholder="Jina *"><input id="sh_simu" placeholder="Simu *"><input id="sh_ekari" placeholder="Ekari ngapi? *"><input id="sh_bei" placeholder="Bei *"><input id="sh_mahali" placeholder="Liko wapi? *"><button class="btn-green" onclick="tuma('MASHAMBA')">📤 TUMA SHAMBA</button></div>
+    </div>
+    <div class="card"><h3 style="margin:0" data-i18n="natakaKununua">🙏 NINATAKA KUNUNUA</h3><br><input id="jina2" placeholder="Jina *"><input id="simu2" placeholder="Simu *"><input id="nataka" data-i18n-ph="natakaPh" placeholder="Unataka nini? *"><input id="bei2" placeholder="Bei"><input id="natakaMahali" placeholder="Unataka iwe wapi?"><button class="btn-yellow" onclick="tumaNunua()" data-i18n="wekaNunua">🙏 WEKA - NINATAKA KUNUNUA</button></div>
+    <input id="tafuta" data-i18n-ph="tafutaPh" placeholder="🔍 Tafuta / Search..." oninput="onyesha()">
+    <h3><span data-i18n="matangazo">🔥 Matangazo</span> - <span id="count">0</span></h3><div id="list">Inapakia...</div>
+    <h3 data-i18n="wanunuzi">🙏 Wanunuzi</h3><div id="listNunua"></div>
+  </div>
+
+  <div id="sec-VIFAA" style="display:none">
+    <div class="vifaa-box"><h3 style="margin:0;color:#e65100" data-i18n="vifaaTitle">🚜 VIFAA - VIFAA VYA KILIMO</h3>
+      <div class="chip-row" style="margin-top:10px"><button class="chip active" onclick="openVifaaFomu('TRECTOR',this)">🚜 TRECTOR</button><button class="chip" onclick="openVifaaFomu('POWERTILA',this)">🚜 POWERTILA</button><button class="chip" onclick="openVifaaFomu('PIKIPIKI',this)">🛵 PIKIPIKI</button><button class="chip" onclick="openVifaaFomu('MAGARI',this)">🚗 MAGARI</button><button class="chip" onclick="openVifaaFomu('SPARE',this)">⚙️ SPARE</button></div><br>
+      <input id="vf_jina" placeholder="Jina lako / Duka *"><input id="vf_simu" placeholder="Simu *"><input id="vf_chombo" placeholder="Jina la chombo *">
+      <select id="vf_hali"><option>MPYA - Haijatumiwa</option><option>MTUMBA - Imetumika Kidogo</option><option>MTUMBA - Imetumika Sana</option></select>
+      <input id="vf_bei" placeholder="Bei *"><input id="vf_mahali" placeholder="Chombo kiko wapi? *">
+      <div class="picha-box"><b data-i18n="pichaChombo">📸 PICHA YA CHOMBO</b><br><input type="file" id="picVIFAA" accept="image/*" onchange="chaguaPicha(this,'VIFAA')" style="border:0"><img id="prevVIFAA" class="picha-preview"></div>
+      <button class="btn-green" style="background:#ff9800" onclick="tumaVifaa()" data-i18n="tumaChombo">🚜 TUMA CHOMBO + PICHA</button>
+    </div><div id="listVifaa"></div>
+  </div>
+
+  <div id="sec-GODAUNI" style="display:none">
+    <div class="godauni-box"><h3 style="margin:0;color:#6a1b9a" data-i18n="godauniTitle">🏭 GODAUNI - Mashine Za Godauni</h3>
+      <div class="chip-row" style="margin-top:10px"><button class="chip active" onclick="openGodauniFomu('KUKOBOA MPUNGA',this)">🌾 KUKOBOA MPUNGA</button><button class="chip" onclick="openGodauniFomu('KUPIGA MCHELE',this)">🍚 KUPIGA MCHELE</button><button class="chip" onclick="openGodauniFomu('KUSAGA MAHINDI',this)">🌽 KUSAGA MAHINDI</button><button class="chip" onclick="openGodauniFomu('KUKAMUA ALIZETI',this)">🌻 KUKAMUA ALIZETI</button></div><br>
+      <input id="gd_jina" placeholder="Jina / Jina la Godauni *"><input id="gd_simu" placeholder="Simu *"><input id="gd_mashine" placeholder="Jina la Mashine *">
+      <label>Bei - Tumia Kg / Tani *</label><input id="gd_bei" placeholder="Bei Kwa Kg / Tani - Mf: 5000 Kwa Tani"><input id="gd_uwezo" placeholder="Uwezo - Mf: Tani 5 Kwa Siku"><input id="gd_mahali" placeholder="Godauni liko wapi? *">
+      <div class="picha-box"><b data-i18n="pichaMashine">📸 PICHA YA MASHINE</b><br><input type="file" id="picGODAUNI" accept="image/*" onchange="chaguaPicha(this,'GODAUNI')" style="border:0"><img id="prevGODAUNI" class="picha-preview"></div>
+      <button class="btn-green" style="background:#8e24aa" onclick="tumaGodauni()" data-i18n="tumaMashine">🏭 TUMA MASHINE + PICHA</button>
+    </div><div id="listGodauni"></div>
+  </div>
+
+  <div id="sec-HUDUMA" style="display:none">
+    <div class="card"><h3 data-i18n="hudumaTitle">🛠️ MTOA HUDUMA</h3>
+      <input id="h_jina" placeholder="Jina la duka *"><input id="h_simu" placeholder="Simu *"><input id="h_mahali" placeholder="Duka liko wapi? *"><input id="h_spare" placeholder="Spare gani unauza? *"><input id="h_bei" placeholder="Bei">
+      <button class="btn-yellow" onclick="tumaHuduma()" data-i18n="jisajiliBure">✅ JISAJILI - BURE!</button>
+    </div><div id="listHuduma"></div>
+  </div>
+
+  <div id="sec-MADUKA" style="display:none"><div class="card"><h3 data-i18n="madukaTitle">🏪 MWENYE DUKA</h3><input id="d_jina" placeholder="Jina la duka *"><input id="d_simu" placeholder="Simu *"><input id="d_mahali" placeholder="Duka liko wapi? *"><input id="d_bidhaa" placeholder="Bidhaa unazouza? *"><button class="btn-green" onclick="tumaDuka()" data-i18n="jisajiliDuka">✅ JISAJILI DUKA</button></div><div id="listMaduka"></div></div>
+  <div id="sec-ODA" style="display:none"><div class="card"><h3 data-i18n="odaTitle">📦 WEKA ODA - Mkulima</h3><input id="o_jina" placeholder="Jina *"><input id="o_simu" placeholder="Simu *"><input id="o_ekari" placeholder="Ekari ngapi? *"><input id="o_mahali" placeholder="Shamba liko wapi? *"><button class="btn-yellow" onclick="tumaOda()" data-i18n="wekaOda">📦 WEKA ODA</button></div><div id="listOda"></div></div>
+  <div id="sec-USAFIRI" style="display:none"><div class="card"><h3 data-i18n="usafiriTitle">🚐 MMILIKI WA CHOMBO</h3><input id="u_jina" placeholder="Jina - Dereva *"><input id="u_simu" placeholder="Simu *"><input id="u_mahali" placeholder="Chombo kiko wapi? *"><input id="u_bei" placeholder="Bei *"><button class="btn-green" onclick="tumaUsafiri()" data-i18n="jisajiliChombo">✅ JISAJILI CHOMBO</button></div><div id="listVyombo"></div></div>
+  <div id="sec-HOTELI" style="display:none"><div class="card"><h3 data-i18n="hoteliTitle">🏨 MWENYE HOTELI</h3><input id="ho_jina" placeholder="Jina la hoteli *"><input id="ho_simu" placeholder="Simu *"><input id="ho_mahali" placeholder="Hoteli iko wapi? *"><input id="ho_bei" placeholder="Bei kwa usiku *"><button class="btn-green" onclick="tumaHoteli()" data-i18n="jisajiliHoteli">✅ JISAJILI HOTELI</button></div><div id="listHoteli"></div></div>
+
+  <div id="sec-GEREJI" style="display:none">
+    <div class="card" style="background:#1a1a1a;color:#fff;border:2px solid #ffcc00;text-align:center"><h2 style="margin:0;color:#ffcc00">🔧 FOR-US GARAGE</h2><p><b data-i18n="gerejiSpecial">⭐ SPECIAL - Gereji Maalum Ya Kilombero</b></p><p>📍 <b>Kilombero - Mang'ula</b> | 🕒 <b data-i18n="gerejiWazi">Wazi Kila Siku 7:00 - 19:00</b></p>
+      <div id="gerejiPichaKuuBox"></div>
+      <div style="background:#fff;color:#000;border-radius:10px;padding:10px"><b>📞 OFFICE:</b><br><a href="tel:0710534484" style="color:#00a651;font-weight:800;font-size:18px">0710 534 484</a> | <a href="tel:0790748367" style="color:#00a651;font-weight:800;font-size:18px">0790 748 367</a><br><b>FOR-US DESK:</b> <a href="tel:0654691032" style="color:#00a651;font-weight:800">0654 691 032</a></div></div>
+    <div class="gereji-card"><h3 data-i18n="kuchongaTitle">🔩 KUCHONGA VIPURI</h3><div id="gerejiPichaKuchongaBox"></div><p>✅ Shaft, Bush, Pin, Gear<br>💰 Kuanzia 5,000 | ⏱️ Siku 1-2</p><div class="flex"><button class="call" onclick="window.location.href='tel:0710534484'" data-i18n="piga">📞 PIGA</button><button class="nego" onclick="window.open('https://wa.me/255654691032?text=Nataka Kuchonga','_blank')">💬 WHATSAPP</button></div></div>
+    <div class="gereji-card"><h3>🔥 WELDING</h3><div id="gerejiPichaWeldingBox"></div><p>✅ Milango, Dirisha, Grille<br>💰 Kuanzia 10,000</p><div class="flex"><button class="call" onclick="window.location.href='tel:0710534484'" data-i18n="piga">📞 PIGA</button><button class="nego" onclick="window.open('https://wa.me/255654691032?text=Nataka Welding','_blank')">💬 WHATSAPP</button></div></div>
+    <div class="gereji-card"><h3>🔧 MECHANICAL</h3><div id="gerejiPichaMechBox"></div><p>✅ Injini - Pikipiki, Bajaji, Trekta, Gari<br>💰 Kuanzia 15,000</p><div class="flex"><button class="call" onclick="window.location.href='tel:0710534484'" data-i18n="piga">📞 PIGA</button><button class="nego" onclick="window.open('https://wa.me/255654691032?text=Nataka Mechanical','_blank')">💬 WHATSAPP</button></div></div>
+    <div class="gereji-card"><h3>⚙️ SPARE PARTS</h3><div id="gerejiPichaSpareBox"></div><p>✅ Vipuri Vya Asili - Trekta, Pikipiki, Gari<br>💰 Bei Ya Sokoni</p><div class="flex"><button class="call" onclick="window.location.href='tel:0710534484'" data-i18n="piga">📞 PIGA</button><button class="nego" onclick="window.open('https://wa.me/255654691032?text=Nataka Spare','_blank')">💬 WHATSAPP</button></div></div>
+    <div id="gerejiVideoBox" style="margin-bottom:12px"></div>
+  </div>
+
+  <div id="sec-KUHUSU" style="display:none">
+    <div class="card" style="text-align:left"><h2 style="color:#00a651;margin:0" data-i18n="missionTitle">🎯 MISSION YA FOR-US</h2><p style="font-size:16px;line-height:1.6" data-i18n="missionText"><b>Kuwaunganisha wakulima na wanunuzi moja kwa moja kwa njia rahisi, ya haraka na ya kuaminika, ili wakulima wapate bei nzuri na wanunuzi wapate bidhaa safi na za uhakika.</b></p></div>
+    <div class="card" style="text-align:left"><h2 style="color:#00a651;margin:0" data-i18n="visionTitle">👁️ VISION YA FOR-US</h2><p style="font-size:16px;line-height:1.6" data-i18n="visionText"><b>Kuwa soko kubwa na la kuaminika zaidi Tanzania kwa mazao, mifugo, vifaa vya kilimo, geraji na spare parts, ambapo kila Mtanzania anaweza kuuza na kununua kwa urahisi kupitia simu yake.</b></p></div>
+    <div class="card" style="text-align:left"><h2 style="color:#ff9800;margin:0" data-i18n="securityTitle">🔒 SECURITY / USALAMA</h2><p data-i18n="securityText">1. Usitume pesa kabla hujapokea bidhaa<br>2. Lipa kwa M-Pesa / Tigo Pesa moja kwa moja<br>3. Usitoe namba yako ya siri ya benki<br>4. Ripoti mtu mwenye tabia mbaya<br>5. Taarifa zako hazitauzwa kwa watu wengine</p></div>
+    <div class="card" style="text-align:left"><h2 style="color:#0a3d1a;margin:0" data-i18n="inajihusisha">ℹ️ FOR-US INAJIHUSISHA NA NINI?</h2><p>🌾 Mazao - Mahindi, Mchele, Maharage<br>🐄 Mifugo - Ng'ombe, Mbuzi, Kuku<br>🚜 Vifaa Vya Kilimo - Trekta, Powertila<br>🔧 Geraji - Kuchonga, Welding, Mechanical<br>⚙️ Spare Parts - Vipuri Halisi<br>🏭 Godauni - Kukoboa, Kusaga, Kukamua<br>🏪 Maduka, 🚐 Usafiri, 🏨 Hoteli</p></div>
+    <div class="desk"><b>☎️ FOR-US DESK</b><br>📞 <a href="tel:0654691032">0654 691 032</a><br>📧 <a href="mailto:forus1216@gmail.com">forus1216@gmail.com</a></div>
+  </div>
+
+  <div id="sec-SETTING" style="display:none">
+    <div class="card"><h2 style="margin:0 0 12px" data-i18n="settingTitle">⚙️ SETTING / MIPANGILIO</h2>
+      <div class="set-row"><label data-i18n="lughaSetting">🌍 LUGHA / LANGUAGE</label><select id="set_lang" onchange="badiliLugha(this.value)"><option value="sw">Kiswahili</option><option value="en">English</option></select><small data-i18n="chaguaLugha">Chagua Lugha Unayopenda - App Nzima Itabadilika</small></div>
+      <div class="set-row"><label data-i18n="notifLabel">🔔 TAARIFA / NOTIFICATIONS</label><select id="set_notif"><option value="on">Washa - ON</option><option value="off">Zima - OFF</option></select></div>
+      <div class="set-row"><label data-i18n="jinaLako">👤 JINA LAKO</label><input id="set_jina" placeholder="Jina lako kamili *"><small data-i18n="jinaMaelezo">Jina Hili Litatumika Kwenye Matangazo Yako</small></div>
+      <div class="set-row"><label data-i18n="simuSetting">📞 NAMBA YA SIMU</label><input id="set_simu" placeholder="075X XXX XXX *"></div>
+      <div class="set-row"><label data-i18n="mahaliSetting">📍 KIJIJI / MKOA / SEHEMU</label><input id="set_mahali" placeholder="Mf: Mang'ula, Kilombero"></div>
+      <div class="set-row"><label data-i18n="nchiSetting">🇹🇿 NCHI / COUNTRY</label><input value="Tanzania" readonly></div>
+      <div class="set-row" style="background:#e8f5e9"><b data-i18n="haliFree">🎁 HALI YAKO YA FREE</b><p id="myFreeText">Inapakia...</p></div>
+      <button class="btn-green" onclick="hifadhiSetting()" data-i18n="hifadhiSetting">💾 HIFADHI SETTING</button>
+      <button class="btn-red" style="margin-top:10px" onclick="tokaApp()" data-i18n="tokaLogout">🚪 TOKA / LOGOUT</button>
+      <p style="text-align:center;color:#777;font-size:13px;margin-top:12px">FOR-US MARKETPLACE v1.0<br>FOR-US DESK: 0654 691 032<br>forus1216@gmail.com</p>
+    </div>
+  </div>
+
+</div>
+
+<footer>FOR-US - MARKETPLACE © 2026 - 🟢 LIVE - 🔧 FOR-US GARAGE<br>📞 FOR-US DESK: <a href="tel:0654691032">0654 691 032</a> | 📧 <a href="mailto:forus1216@gmail.com">forus1216@gmail.com</a></footer>
+
+<div class="modal" id="regModal"><div class="modal-box">
+  <h2 style="text-align:center" data-i18n="jisajili">📝 JISAJILI</h2>
+  <input id="r_jina" data-i18n-ph="jinaPh" placeholder="Jina Kamili *"><input id="r_simu" placeholder="Simu - 07... *"><input id="r_kijiji" data-i18n-ph="kijijiPh" placeholder="Kijiji *"><input id="r_pass" type="password" data-i18n-ph="passPh" placeholder="Neno la Siri 4+ *">
+  <button class="btn-green" onclick="jisajili()" data-i18n="jisajiliBtn">✅ JISAJILI</button>
+  <button style="width:100%;margin-top:8px;padding:12px;border:0;border-radius:20px;background:#eee;font-weight:700" onclick="fungaReg()" data-i18n="funga">Funga</button>
+  <small style="display:block;text-align:center;margin-top:10px">Msaada? FOR-US DESK: 0654 691 032 | forus1216@gmail.com</small>
+</div></div>
+
+<div class="modal" id="adminModal"><div class="modal-box">
+  <h2 style="text-align:center">🔐 ADMIN - FOR-US</h2>
+  <p style="text-align:center" data-i18n="wekaPass">Weka Password Ya Admin</p><input id="admin_pass" type="password" data-i18n-ph="passAdminPh" placeholder="Password Ya Admin *">
+  <button class="btn-green" onclick="ingiaAdmin()" data-i18n="ingiaAdmin">✅ INGIA ADMIN</button>
+  <button style="width:100%;margin-top:8px;padding:12px;border:0;border-radius:20px;background:#eee;font-weight:700" onclick="fungaAdmin()" data-i18n="funga">Funga</button>
+  <small style="display:block;text-align:center;margin-top:10px" data-i18n="maraKwanza">Mara Ya Kwanza - Weka Password Mpya Itahifadhiwa Kiotomatiki</small>
+</div></div>
+
+<div class="modal" id="payModal"><div class="modal-box">
+  <h2 style="text-align:center;color:#e65100" data-i18n="lipiaKwanza">💰 LIPIA KWANZA</h2>
+  <div class="pay-box">
+    <p style="margin:0" data-i18n="freeImeisha">🎁 Muda Wako Wa FREE Umekwisha!</p>
+    <p style="font-size:18px;font-weight:800;margin:8px 0"><span data-i18n="unalipa">Unalipa:</span> <span id="payBei" style="color:#00a651">5000</span> TZS</p>
+    <p id="payAina" style="margin:0">Kwa Tangazo La SOKONI</p>
+    <div id="payMalipoList" style="margin-top:10px;text-align:left;font-size:13px"></div>
+  </div>
+  <div id="payStep1">
+    <p style="text-align:center"><b data-i18n="hatua1">Hatua 1: Lipa M-Pesa</b><br><span data-i18n="wekaTrans">Weka Namba Ya Muamala Hapa Chini:</span></p>
+    <label data-i18n="transLabel">Namba Ya Muamala / Transaction ID *</label>
+    <input id="pay_trans" placeholder="Mf: 12ABC... - Kutoka Kwenye SMS Ya M-Pesa">
+    <label data-i18n="simuLipia">Namba Uliyotumia Kulipa *</label>
+    <input id="pay_simu" placeholder="07...">
+    <button class="btn-green" onclick="nimelipaTengenezaCode()" data-i18n="nimelipa">✅ NIMELIPA - SYSTEM INITENGENEEZE CODE</button>
+    <p style="text-align:center;font-size:12px;color:#777" data-i18n="systemHakiki">System Itahakiki Muamala Wako Na Kukutengenezea CODE Kiotomatiki - Hata Kama Admin Amelala!</p>
+  </div>
+  <div id="payStep2" style="display:none">
+    <div class="code-box">
+      <p style="margin:0;color:#00a651;font-weight:800" data-i18n="systemCodeYako">🤖 SYSTEM IMETENGENEZA CODE YAKO!</p>
+      <p style="font-size:13px" data-i18n="nakiliCodeMaelezo">Nakili Hii CODE - Ijaze Hapa Chini Ili Tangazo Liende:</p>
+      <div class="code-big" id="autoCodeShow">FOR-0000</div>
+      <button class="btn-green" style="background:#ff9800" onclick="nakiliCode()" data-i18n="nakiliCode">📋 NAKILI CODE</button>
+    </div>
+    <label data-i18n="jazaCode">🔑 Jaza CODE Uliyotengenezewa Na System *</label>
+    <input id="pay_code" placeholder="Mf: FOR-1234" style="text-align:center;font-weight:800;font-size:18px;letter-spacing:2px;text-transform:uppercase">
+    <button class="btn-green" onclick="thibitishaCode()" data-i18n="thibitisha">✅ THIBITISHA CODE - TUMA TANGAZO SASA</button>
+  </div>
+  <button style="width:100%;margin-top:8px;padding:12px;border:0;border-radius:20px;background:#eee;font-weight:700" onclick="fungaPay()" data-i18n="funga">❌ FUNGA</button>
+  <small style="display:block;text-align:center;margin-top:10px" data-i18n="codeMoja">CODE Moja Inatumika Mara Moja Tu. System Inafanya Kazi 24/7 - Hata Usiku.</small>
+</div></div>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+<script>
+const firebaseConfig = { apiKey:"WEKA APIKEY YAKO HAPA", authDomain:"for-us-1452d.firebaseapp.com", databaseURL:"https://for-us-1452d-default-rtdb.firebaseio.com", projectId:"for-us-1452d", storageBucket:"for-us-1452d.firebasestorage.app", messagingSenderId:"163267575211", appId:"1:163267575211:web:495bb4a7a1e843c93a26ee" };
+firebase.initializeApp(firebaseConfig);
+const dbAds = firebase.database().ref("matangazo_sokoni");
+const dbBuy = firebase.database().ref("wanunuzi");
+const dbHuduma = firebase.database().ref("huduma");
+const dbMaduka = firebase.database().ref("maduka");
+const dbOda = firebase.database().ref("oda");
+const dbUsafiri = firebase.database().ref("usafiri");
+const dbHoteli = firebase.database().ref("hoteli");
+const dbVifaa = firebase.database().ref("vifaa");
+const dbGodauni = firebase.database().ref("godauni");
+const dbSettings = firebase.database().ref("settings");
+const dbCodes = firebase.database().ref("codes");
+const dbAdmin = firebase.database().ref("admin_data");
+const LANG = {
+sw: { lughatitle:"🌍 LUGHA:", jisajili:"📝 JISAJILI", karibu:"Karibu FOR-US - Sokoni Kwako - Bei Nzuri Kila Siku", sokoni:"🌾 SOKONI", vifaa:"🚜 VIFAA", godauni:"🏭 GODAUNI", huduma:"🛠️ HUDUMA", maduka:"🏪 MADUKA", oda:"📦 ODA", usafiri:"🚐 USAFIRI", hoteli:"🏨 HOTELI", gereji:"🔧 GEREJI ⭐", mission:"🎯 MISSION & VISION", setting:"⚙️ SETTING", desk:"☎️ FOR-US DESK - WASILIANA NASI", desk2:"Ukiwa Na Shida, Tupigie Au Tutumie Email - Tunajibu Haraka!", upoAdmin:"👑 UPO KAMA ADMIN", karibuAdmin:"Karibu Admin! Hapa Ndipo Unapodhibiti Yote.", tokaAdmin:"🚪 TOKA ADMIN", tumaWote:"📢 TUMA TANGAZO KWA WOTE", andikaUjumbe:"Andika ujumbe...", tumaBtn:"📢 TUMA", adminMalipo:"💰 ADMIN NDANI - MALIPO", hifadhiMalipo:"💾 HIFADHI MALIPO", beiKila:"💰 BEI KWA KILA SEHEMU - BURE / LIPIA", beiMaelezo:"Bonyeza BURE = Sehemu Hiyo Inakuwa Bure   Bonyeza Tena = Inarudi LIPIA", bure:"🎁 BURE", lipia:"💰 LIPIA", hifadhiBei:"💾 HIFADHI BEI ZOTE", mudaFree:"🎁 MUDA WA FREE: Siku", hifadhi:"HIFADHI", pichaGereji:"🔧 PICHA ZA GEREJI - ADMIN", pichaKuu:"📸 Picha Kuu:", kuchonga:"📸 Kuchonga:", welding:"📸 Welding:", mechanical:"📸 Mechanical:", spare:"📸 Spare:", videoGereji:"🎥 Video Gereji:", hifadhiVideo:"🎥 HIFADHI VIDEO", blockTitle:"🚫 BLOCK / WASHA - ZIMA", blockPh:"Namba ya kubblock - 07...", blockBtn:"🚫 BLOCK NAMBA", washaHuduma:"🔘 WATOA HUDUMA - WASHA / ZIMA", washaTangazo:"🔘 MATANGAZO - WASHA / ZIMA", washaWanunuzi:"🔘 WANUNUZI - WASHA / ZIMA", sokoniTitle:"🌾 SOKONI - MAZAO / MIFUGO", mazao:"🌾 MAZAO - MPUNGA / MCHELE", nafaka:"🌽 NAFKA", mifugo:"🐄 MIFUGO", viwanja:"📐 VIWANJA", mashamba:"🌱 MASHAMBA", jinaMuuzaji:"Jina La Muuzaji *", jinaPh:"Jina kamili *", simuLabel:"Namba Ya Simu *", mbeguLabel:"Mbegu Gani? *", kiasiLabel:"Kiasi *", kipimoLabel:"Chagua Kipimo *", beiLabel:"Bei Kwa Kg / Tani *", beiPh:"Mf: 950 kwa Kg", wapiLabel:"📍 MPUNGA / MCHELE UPO WAPI? *", wapiPh:"Kijiji / Godauni liko wapi?", kijijiLabel:"Kijiji Chako", pichaBidhaa:"📸 PICHA YA BIDHAA", tumaTangazo:"📤 TUMA TANGAZO + PICHA", natakaKununua:"🙏 NINATAKA KUNUNUA", natakaPh:"Unataka nini? *", wekaNunua:"🙏 WEKA - NINATAKA KUNUNUA", tafutaPh:"🔍 Tafuta / Search...", matangazo:"🔥 Matangazo", wanunuzi:"🙏 Wanunuzi", vifaaTitle:"🚜 VIFAA - VIFAA VYA KILIMO", pichaChombo:"📸 PICHA YA CHOMBO", tumaChombo:"🚜 TUMA CHOMBO + PICHA", godauniTitle:"🏭 GODAUNI - Mashine Za Godauni", pichaMashine:"📸 PICHA YA MASHINE", tumaMashine:"🏭 TUMA MASHINE + PICHA", hudumaTitle:"🛠️ MTOA HUDUMA", jisajiliBure:"✅ JISAJILI - BURE!", madukaTitle:"🏪 MWENYE DUKA", jisajiliDuka:"✅ JISAJILI DUKA", odaTitle:"📦 WEKA ODA - Mkulima", wekaOda:"📦 WEKA ODA", usafiriTitle:"🚐 MMILIKI WA CHOMBO", jisajiliChombo:"✅ JISAJILI CHOMBO", hoteliTitle:"🏨 MWENYE HOTELI", jisajiliHoteli:"✅ JISAJILI HOTELI", gerejiSpecial:"⭐ SPECIAL - Gereji Maalum Ya Kilombero", gerejiWazi:"Wazi Kila Siku 7:00 - 19:00", kuchongaTitle:"🔩 KUCHONGA VIPURI", piga:"📞 PIGA", missionTitle:"🎯 MISSION YA FOR-US", missionText:"Kuwaunganisha wakulima na wanunuzi moja kwa moja kwa njia rahisi, ya haraka na ya kuaminika, ili wakulima wapate bei nzuri na wanunuzi wapate bidhaa safi na za uhakika.", visionTitle:"👁️ VISION YA FOR-US", visionText:"Kuwa soko kubwa na la kuaminika zaidi Tanzania kwa mazao, mifugo, vifaa vya kilimo, geraji na spare parts, ambapo kila Mtanzania anaweza kuuza na kununua kwa urahisi kupitia simu yake.", securityTitle:"🔒 SECURITY / USALAMA", securityText:"1. Usitume pesa kabla hujapokea bidhaa<br>2. Lipa kwa M-Pesa / Tigo Pesa moja kwa moja<br>3. Usitoe namba yako ya siri ya benki<br>4. Ripoti mtu mwenye tabia mbaya<br>5. Taarifa zako hazitauzwa kwa watu wengine", inajihusisha:"ℹ️ FOR-US INAJIHUSISHA NA NINI?", settingTitle:"⚙️ SETTING / MIPANGILIO", lughaSetting:"🌍 LUGHA / LANGUAGE", chaguaLugha:"Chagua Lugha Unayopenda - App Nzima Itabadilika", notifLabel:"🔔 TAARIFA / NOTIFICATIONS", jinaLako:"👤 JINA LAKO", jinaMaelezo:"Jina Hili Litatumika Kwenye Matangazo Yako", simuSetting:"📞 NAMBA YA SIMU", mahaliSetting:"📍 KIJIJI / MKOA / SEHEMU", nchiSetting:"🇹🇿 NCHI / COUNTRY", haliFree:"🎁 HALI YAKO YA FREE", hifadhiSetting:"💾 HIFADHI SETTING", tokaLogout:"🚪 TOKA / LOGOUT", jisajiliBtn:"✅ JISAJILI", funga:"Funga", kijijiPh:"Kijiji *", passPh:"Neno la Siri 4+ *", wekaPass:"Weka Password Ya Admin", passAdminPh:"Password Ya Admin *", ingiaAdmin:"✅ INGIA ADMIN", maraKwanza:"Mara Ya Kwanza - Weka Password Mpya Itahifadhiwa Kiotomatiki", lipiaKwanza:"💰 LIPIA KWANZA", freeImeisha:"🎁 Muda Wako Wa FREE Umekwisha!", unalipa:"Unalipa:", hatua1:"Hatua 1: Lipa M-Pesa", wekaTrans:"Weka Namba Ya Muamala Hapa Chini:", transLabel:"Namba Ya Muamala / Transaction ID *", simuLipia:"Namba Uliyotumia Kulipa *", nimelipa:"✅ NIMELIPA - SYSTEM INITENGENEEZE CODE", systemHakiki:"System Itahakiki Muamala Wako Na Kukutengenezea CODE Kiotomatiki - Hata Kama Admin Amelala!", systemCodeYako:"🤖 SYSTEM IMETENGENEZA CODE YAKO!", nakiliCodeMaelezo:"Nakili Hii CODE - Ijaze Hapa Chini Ili Tangazo Liende:", nakiliCode:"📋 NAKILI CODE", jazaCode:"🔑 Jaza CODE Uliyotengenezewa Na System *", thibitisha:"✅ THIBITISHA CODE - TUMA TANGAZO SASA", codeMoja:"CODE Moja Inatumika Mara Moja Tu. System Inafanya Kazi 24/7 - Hata Usiku." },
+en: { lughatitle:"🌍 LANGUAGE:", jisajili:"📝 REGISTER", karibu:"Welcome to FOR-US - Your Market - Best Price Every Day", sokoni:"🌾 MARKET", vifaa:"🚜 EQUIPMENT", godauni:"🏭 WAREHOUSE", huduma:"🛠️ SERVICES", maduka:"🏪 SHOPS", oda:"📦 ORDER", usafiri:"🚐 TRANSPORT", hoteli:"🏨 HOTEL", gereji:"🔧 GARAGE ⭐", mission:"🎯 MISSION & VISION", setting:"⚙️ SETTINGS", desk:"☎️ FOR-US DESK - CONTACT US", desk2:"If You Have A Problem, Call Us Or Email Us - We Reply Fast!", upoAdmin:"👑 YOU ARE ADMIN", karibuAdmin:"Welcome Admin! This Is Where You Control Everything.", tokaAdmin:"🚪 LOGOUT ADMIN", tumaWote:"📢 SEND ANNOUNCEMENT TO ALL", andikaUjumbe:"Write message...", tumaBtn:"📢 SEND", adminMalipo:"💰 ADMIN INSIDE - PAYMENTS", hifadhiMalipo:"💾 SAVE PAYMENTS", beiKila:"💰 PRICE FOR EACH SECTION - FREE / PAY", beiMaelezo:"Press FREE = That Section Becomes Free   Press Again = Back To PAY", bure:"🎁 FREE", lipia:"💰 PAY", hifadhiBei:"💾 SAVE ALL PRICES", mudaFree:"🎁 FREE TIME: Days", hifadhi:"SAVE", pichaGereji:"🔧 GARAGE PICTURES - ADMIN", pichaKuu:"📸 Main Picture:", kuchonga:"📸 Machining:", welding:"📸 Welding:", mechanical:"📸 Mechanical:", spare:"📸 Spare:", videoGereji:"🎥 Garage Video:", hifadhiVideo:"🎥 SAVE VIDEO", blockTitle:"🚫 BLOCK / ON - OFF", blockPh:"Number to block - 07...", blockBtn:"🚫 BLOCK NUMBER", washaHuduma:"🔘 SERVICE PROVIDERS - ON / OFF", washaTangazo:"🔘 ADVERTS - ON / OFF", washaWanunuzi:"🔘 BUYERS - ON / OFF", sokoniTitle:"🌾 MARKET - CROPS / LIVESTOCK", mazao:"🌾 CROPS - RICE / PADDY", nafaka:"🌽 GRAINS", mifugo:"🐄 LIVESTOCK", viwanja:"📐 PLOTS", mashamba:"🌱 FARMS", jinaMuuzaji:"Seller Name *", jinaPh:"Full name *", simuLabel:"Phone Number *", mbeguLabel:"Which Seed? *", kiasiLabel:"Quantity *", kipimoLabel:"Choose Unit *", beiLabel:"Price Per Kg / Ton *", beiPh:"E.g: 950 per Kg", wapiLabel:"📍 WHERE IS RICE / PADDY? *", wapiPh:"Village / Warehouse where?", kijijiLabel:"Your Village", pichaBidhaa:"📸 PRODUCT PICTURE", tumaTangazo:"📤 SEND ADVERT + PICTURE", natakaKununua:"🙏 I WANT TO BUY", natakaPh:"What do you want? *", wekaNunua:"🙏 POST - I WANT TO BUY", tafutaPh:"🔍 Search...", matangazo:"🔥 Adverts", wanunuzi:"🙏 Buyers", vifaaTitle:"🚜 EQUIPMENT - FARM EQUIPMENT", pichaChombo:"📸 PICTURE OF MACHINE", tumaChombo:"🚜 SEND MACHINE + PICTURE", godauniTitle:"🏭 WAREHOUSE - Warehouse Machines", pichaMashine:"📸 PICTURE OF MACHINE", tumaMashine:"🏭 SEND MACHINE + PICTURE", hudumaTitle:"🛠️ SERVICE PROVIDER", jisajiliBure:"✅ REGISTER - FREE!", madukaTitle:"🏪 SHOP OWNER", jisajiliDuka:"✅ REGISTER SHOP", odaTitle:"📦 PLACE ORDER - Farmer", wekaOda:"📦 PLACE ORDER", usafiriTitle:"🚐 VEHICLE OWNER", jisajiliChombo:"✅ REGISTER VEHICLE", hoteliTitle:"🏨 HOTEL OWNER", jisajiliHoteli:"✅ REGISTER HOTEL", gerejiSpecial:"⭐ SPECIAL - Special Garage Of Kilombero", gerejiWazi:"Open Every Day 7:00 - 19:00", kuchongaTitle:"🔩 MACHINING SPARE PARTS", piga:"📞 CALL", missionTitle:"🎯 FOR-US MISSION", missionText:"To connect farmers and buyers directly in an easy, fast and reliable way, so farmers get good price and buyers get clean and quality products.", visionTitle:"👁️ FOR-US VISION", visionText:"To be the biggest and most trusted market in Tanzania for crops, livestock, farm equipment, garage and spare parts, where every Tanzanian can sell and buy easily using their phone.", securityTitle:"🔒 SECURITY / SAFETY", securityText:"1. Don't send money before you receive product<br>2. Pay by M-Pesa / Tigo Pesa directly<br>3. Don't give your bank PIN<br>4. Report a person with bad behaviour<br>5. Your info will not be sold to others", inajihusisha:"ℹ️ WHAT DOES FOR-US DO?", settingTitle:"⚙️ SETTINGS", lughaSetting:"🌍 LANGUAGE", chaguaLugha:"Choose Language You Like - Whole App Will Change", notifLabel:"🔔 NOTIFICATIONS", jinaLako:"👤 YOUR NAME", jinaMaelezo:"This Name Will Be Used On Your Adverts", simuSetting:"📞 PHONE NUMBER", mahaliSetting:"📍 VILLAGE / REGION / PLACE", nchiSetting:"🇹🇿 COUNTRY", haliFree:"🎁 YOUR FREE STATUS", hifadhiSetting:"💾 SAVE SETTINGS", tokaLogout:"🚪 LOGOUT", jisajiliBtn:"✅ REGISTER", funga:"Close", kijijiPh:"Village *", passPh:"Password 4+ *", wekaPass:"Enter Admin Password", passAdminPh:"Admin Password *", ingiaAdmin:"✅ ENTER ADMIN", maraKwanza:"First Time - Enter New Password It Will Be Saved Automatically", lipiaKwanza:"💰 PAY FIRST", freeImeisha:"🎁 Your FREE Time Is Over!", unalipa:"You Pay:", hatua1:"Step 1: Pay M-Pesa", wekaTrans:"Enter Transaction Number Below:", transLabel:"Transaction Number / Transaction ID *", simuLipia:"Number You Used To Pay *", nimelipa:"✅ I HAVE PAID - SYSTEM GENERATE CODE", systemHakiki:"System Will Verify Your Transaction And Generate CODE Automatically - Even If Admin Is Sleeping!", systemCodeYako:"🤖 SYSTEM HAS GENERATED YOUR CODE!", nakiliCodeMaelezo:"Copy This CODE - Fill It Below So Advert Goes:", nakiliCode:"📋 COPY CODE", jazaCode:"🔑 Fill CODE Generated By System *", thibitisha:"✅ CONFIRM CODE - SEND ADVERT NOW", codeMoja:"One CODE Is Used Once Only. System Works 24/7 - Even At Night." }
+};
+let currentLang = localStorage.getItem('forus_lang') || 'sw';
+function applyLang(l){ currentLang = l; localStorage.setItem('forus_lang', l); document.documentElement.lang = l; const dict = LANG[l] || LANG.sw; document.querySelectorAll('[data-i18n]').forEach(el=>{ const key = el.getAttribute('data-i18n'); if(dict[key]) el.innerHTML = dict[key]; }); document.querySelectorAll('[data-i18n-ph]').forEach(el=>{ const key = el.getAttribute('data-i18n-ph'); if(dict[key]) el.placeholder = dict[key]; }); if(el('set_lang')) el('set_lang').value = l; if(el('btnSw')){ el('btnSw').style.background = l==='sw' ? '#00c853' : '#fff'; el('btnSw').style.color = l==='sw' ? '#fff' : '#000'; } if(el('btnEn')){ el('btnEn').style.background = l==='en' ? '#00c853' : '#fff'; el('btnEn').style.color = l==='en' ? '#fff' : '#000'; } updateFreeUI(); }
+function badiliLugha(l){ applyLang(l); alert(l==='sw' ? 'Lugha Imabadilishwa: Kiswahili ✅' : 'Language Changed: English ✅'); }
+let matangazo=[], wanunuzi=[], hudumas=[], madukas=[], odas=[], usafiris=[], hotelis=[], vifaas=[], godaunis=[], codes=[], blocked=[];
+let user=null; try{ user=JSON.parse(localStorage.getItem('forus_user_v2')||'null'); }catch(e){ user=null; }
+let pichaData={ MAZAO:'', VIFAA:'', GODAUNI:'' };
+let logoClicks=0, isAdmin=false;
+let beiTangazo=1000, beiHuduma=2000, beiVifaa=5000, beiGodauni=3000, sikuFree=30;
+let beiMap={ sokoni:1000, vifaa:5000, godauni:3000, huduma:2000, maduka:5000, oda:1000, usafiri:1000, hoteli:5000 };
+let bureMap={ sokoni:true, vifaa:true, godauni:true, huduma:true, maduka:true, oda:true, usafiri:true, hoteli:true };
+let malipoMap={ 1:{on:true,namba:"51729886",jina:"Richard Nestory"}, 2:{on:true,namba:"12351654",jina:"FOR-US Company"}, 3:{on:false,namba:"",jina:""}, 4:{on:false,namba:"",jina:""} };
+let pendingData=null, pendingType='', pendingBei=0, pendingRef=null;
+let autoCode='';
+let gerejiPics={ kuu:'', kuchonga:'', welding:'', mech:'', spare:'', video:'' };
+function el(id){ return document.getElementById(id); }
+function freeImeisha(){ if(!user) return false; let join=user.joinTime||0; if(!join) return false; return Date.now() > (join + sikuFree*24*60*60*1000); }
+function sikuZilizobaki(){ if(!user||!user.joinTime) return sikuFree; let end=user.joinTime + sikuFree*24*60*60*1000; return Math.max(0, Math.ceil((end-Date.now())/(24*60*60*1000))); }
+function updateFreeUI(){
+  let baki=sikuZilizobaki(), imeisha=freeImeisha();
+  if(el('freeBadgeTop')) el('freeBadgeTop').innerText = currentLang==='en' ? (imeisha ? '💰 FREE IS OVER - PAY, SYSTEM GIVES YOU CODE' : '🎁 NOW IT IS FREE - Days Left ' + baki) : (imeisha ? '💰 FREE IMEISHA - LIPA, SYSTEM INAKUPA CODE' : '🎁 SASA NI FREE - Zimebaki Siku ' + baki);
+  if(el('myFreeText')) el('myFreeText').innerHTML = user ? (imeisha ? (currentLang==='en' ? '🔴 Your FREE Is Over!' : '🔴 FREE Yako Imekwisha!') : (currentLang==='en' ? '🟢 Your FREE Is Continuing - Days Left <b>'+baki+'</b>' : '🟢 FREE Yako Inaendelea - Zimebaki Siku <b>'+baki+'</b>')) : (currentLang==='en' ? 'Register First' : 'Jisajili Kwanza');
+  document.querySelectorAll('.freeDaysTxt').forEach(e=> e.innerText=sikuFree);
+  document.querySelectorAll('.beiHudumaTxt').forEach(e=> e.innerText=beiMap.huduma);
+  document.querySelectorAll('.beiVifaaTxt').forEach(e=> e.innerText=beiMap.vifaa);
+  document.querySelectorAll('.beiGodauniTxt').forEach(e=> e.innerText=beiMap.godauni);
+}
+// ADMIN SIRI - KAMA SI ADMIN, HAWEZI KUFUNGUA ADMIN
+function showSec(sec,btn){
+  if(sec==='ADMIN' && !isAdmin){
+    el('adminModal').classList.add('open');
+    return;
+  }
+  ['SOKONI','VIFAA','GODAUNI','HUDUMA','MADUKA','ODA','USAFIRI','HOTELI','GEREJI','KUHUSU','SETTING','ADMIN'].forEach(s=>{
+    let e=el('sec-'+s);
+    if(e){ if(s==='ADMIN'){ e.classList.remove('admin-unlocked'); } else { e.style.display='none'; } }
+  });
+  let t=el('sec-'+sec);
+  if(t){
+    if(sec==='ADMIN'){ t.classList.add('admin-unlocked'); }
+    else { t.style.display='block'; }
+  }
+  document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  window.scrollTo(0,0);
+}
+function openFomu(n,btn){ document.querySelectorAll('#ainaRow .chip').forEach(b=>b.classList.remove('active')); if(btn) btn.classList.add('active'); ['MAZAO','NAFAKA','MIFUGO','VIWANJA','MASHAMBA'].forEach(k=>{ let e=el('fomu-'+k); if(e) e.classList.remove('open'); }); let t=el('fomu-'+n); if(t) t.classList.add('open'); }
+function openVifaaFomu(n,btn){ document.querySelectorAll('#sec-VIFAA .chip').forEach(b=>b.classList.remove('active')); if(btn) btn.classList.add('active'); }
+function openGodauniFomu(n,btn){ document.querySelectorAll('#sec-GODAUNI .chip').forEach(b=>b.classList.remove('active')); if(btn) btn.classList.add('active'); }
+function chaguaPicha(input,aina){ const f=input.files[0]; if(!f) return; if(f.size>2*1024*1024){ alert('Picha Kubwa!'); return; } const r=new FileReader(); r.onload=function(e){ const img=new Image(); img.onload=function(){ const c=document.createElement('canvas'); let w=img.width,h=img.height; const max=800; if(w>max){ h=h*max/w; w=max; } c.width=w; c.height=h; c.getContext('2d').drawImage(img,0,0,w,h); const comp=c.toDataURL('image/jpeg',0.7); pichaData[aina]=comp; const pv=el('prev'+aina); if(pv){ pv.src=comp; pv.style.display='block'; } alert('✅ Picha Imechaguliwa!'); }; img.src=e.target.result; }; r.readAsDataURL(f); }
+function hitajiReg(){ if(user) return true; alert(currentLang==='en'?'Register First!':'Jisajili Kwanza!'); funguaReg(); return false; }
+function funguaReg(){ el('regModal').classList.add('open'); }
+function fungaReg(){ el('regModal').classList.remove('open'); }
+function bonyezaLogo(){ logoClicks++; if(logoClicks>=6){ logoClicks=0; el('adminModal').classList.add('open'); } }
+function fungaAdmin(){ el('adminModal').classList.remove('open'); }
+function ingiaAdmin(){ let p=el('admin_pass').value.trim(); if(p.length<4){ alert('Password Lazima Iwe 4+'); return; } let saved=localStorage.getItem('forus_admin_pass'); if(!saved){ localStorage.setItem('forus_admin_pass',p); isAdmin=true; alert('✅ Password Imehifadhiwa! Karibu Admin - Sasa Wewe Pekee Unaona ADMIN'); fungaAdmin(); showSec('ADMIN',null); } else if(p===saved){ isAdmin=true; alert('✅ Karibu Admin!'); fungaAdmin(); showSec('ADMIN',null); } else { alert('❌ Password Siyo Sahihi!'); } }
+function tokaAdmin(){ isAdmin=false; let a=el('sec-ADMIN'); if(a) a.classList.remove('admin-unlocked'); alert('Umetoka Admin - ADMIN Imefichwa Tena'); showSec('SOKONI',null); }
+function jisajili(){ let j=el('r_jina').value.trim(), s=el('r_simu').value.trim(), k=el('r_kijiji').value.trim(), p=el('r_pass').value.trim(); if(!j||!s||!k||p.length<4){ alert('Jaza Zote!'); return; } if(blocked.includes(s)){ alert('🚫 Namba Hii Imeblockiwa!'); return; } user={ jina:j, simu:s, kijiji:k, joinTime:Date.now() }; localStorage.setItem('forus_user_v2',JSON.stringify(user)); alert('✅ Karibu '+j+'! Umeanza FREE Siku '+sikuFree); fungaReg(); updateFreeUI(); }
+function tumaTangazoKwaWote(){ let txt=el('tangazoWoteInput').value.trim(); if(!txt){ alert('Andika Ujumbe Kwanza!'); return; } dbAdmin.update({ tangazoWote:txt }).then(()=>{ alert('✅ Tangazo Limetumwa Kwa Wote!'); }); }
+function futaTangazoKwaWote(){ dbAdmin.update({ tangazoWote:'' }); el('tangazoWoteInput').value=''; alert('✅ Tangazo Limefutwa'); }
+function badiliMalipo(n){ malipoMap[n].on = !malipoMap[n].on; let btn=el('malipo'+n+'Btn'); btn.className = malipoMap[n].on ? 'toggle-on' : 'toggle-off'; btn.innerText = malipoMap[n].on ? '🟢 ON' : '🔴 OFF'; dbAdmin.child('malipo').update({ [n]: malipoMap[n] }); }
+function hifadhiMalipo(){ for(let i=1;i<=4;i++){ let namba=el('malipo'+i+'_namba').value.trim(); let jina=el('malipo'+i+'_jina').value.trim(); malipoMap[i].namba=namba; malipoMap[i].jina=jina; } dbAdmin.child('malipo').update(malipoMap); alert('✅ Malipo Yamehifadhiwa!'); }
+function badiliBure(sehemu){ bureMap[sehemu] = !bureMap[sehemu]; let btn=el('bure_'+sehemu); let hali=el('hali_'+sehemu); if(bureMap[sehemu]){ btn.classList.add('active-bure'); hali.innerText = currentLang==='en' ? 'Now: FREE' : 'Sasa: BURE'; } else { btn.classList.remove('active-bure'); hali.innerText = currentLang==='en' ? 'Now: PAY - '+beiMap[sehemu]+' TZS' : 'Sasa: LIPIA - '+beiMap[sehemu]+' TZS'; } dbAdmin.child('bureMap').update({ [sehemu]: bureMap[sehemu] }); updateFreeUI(); }
+function hifadhiBeiKilaSehemu(){ ['sokoni','vifaa','godauni','huduma','maduka','oda','usafiri','hoteli'].forEach(k=>{ let v=parseInt(el('bei_'+k).value); if(v) beiMap[k]=v; }); beiTangazo=beiMap.sokoni; beiVifaa=beiMap.vifaa; beiGodauni=beiMap.godauni; beiHuduma=beiMap.huduma; dbAdmin.child('beiMap').update(beiMap); dbSettings.update({ beiTangazo:beiMap.sokoni, beiVifaa:beiMap.vifaa, beiGodauni:beiMap.godauni, beiHuduma:beiMap.huduma }); alert('✅ Bei Za Kila Sehemu Zimehifadhiwa!'); updateFreeUI(); }
+function hifadhiFree(){ let f=parseInt(el('admin_free').value); if(!f&&f!==0){ alert('Weka Siku!'); return; } sikuFree=f; dbSettings.update({ sikuFree:f }); if(el('freeSasa')) el('freeSasa').innerText=f; alert('✅ Siku Za FREE Zimebadilishwa Kuwa '+f+' Siku'); updateFreeUI(); onyeshaAdmin(); }
+function chaguaPichaGereji(input,aina){ const f=input.files[0]; if(!f) return; const r=new FileReader(); r.onload=function(e){ const img=new Image(); img.onload=function(){ const c=document.createElement('canvas'); let w=img.width,h=img.height; const max=800; if(w>max){ h=h*max/w; w=max; } c.width=w; c.height=h; c.getContext('2d').drawImage(img,0,0,w,h); const comp=c.toDataURL('image/jpeg',0.7); gerejiPics[aina]=comp; let pv=el('prevGereji'+aina.charAt(0).toUpperCase()+aina.slice(1)); if(aina==='kuu') pv=el('prevGerejiKuu'); if(aina==='mech') pv=el('prevGerejiMech'); if(pv){ pv.src=comp; pv.style.display='block'; } dbAdmin.child('gerejiPics').update({ [aina]: comp }); alert('✅ Picha Ya Gereji Imehifadhiwa!'); onyeshaPichaGereji(); }; img.src=e.target.result; }; r.readAsDataURL(f); }
+function hifadhiVideoGereji(){ let v=el('videoGereji').value.trim(); if(!v){ alert('Weka Link Ya Video!'); return; } gerejiPics.video=v; dbAdmin.child('gerejiPics').update({ video:v }); alert('✅ Video Imehifadhiwa!'); onyeshaPichaGereji(); }
+function futaPichaGereji(){ if(!confirm('Futa Picha Zote Za Gereji?')) return; gerejiPics={ kuu:'', kuchonga:'', welding:'', mech:'', spare:'', video:'' }; dbAdmin.child('gerejiPics').set(gerejiPics); alert('✅ Zimefutwa'); onyeshaPichaGereji(); }
+function onyeshaPichaGereji(){
+  if(el('gerejiPichaKuuBox')) el('gerejiPichaKuuBox').innerHTML = gerejiPics.kuu ? `<img src="${gerejiPics.kuu}" class="ad-img">` : '';
+  if(el('gerejiPichaKuchongaBox')) el('gerejiPichaKuchongaBox').innerHTML = gerejiPics.kuchonga ? `<img src="${gerejiPics.kuchonga}" class="ad-img">` : '';
+  if(el('gerejiPichaWeldingBox')) el('gerejiPichaWeldingBox').innerHTML = gerejiPics.welding ? `<img src="${gerejiPics.welding}" class="ad-img">` : '';
+  if(el('gerejiPichaMechBox')) el('gerejiPichaMechBox').innerHTML = gerejiPics.mech ? `<img src="${gerejiPics.mech}" class="ad-img">` : '';
+  if(el('gerejiPichaSpareBox')) el('gerejiPichaSpareBox').innerHTML = gerejiPics.spare ? `<img src="${gerejiPics.spare}" class="ad-img">` : '';
+  if(el('gerejiVideoBox')) el('gerejiVideoBox').innerHTML = gerejiPics.video ? `<div class="card" style="background:#1a1a1a;color:#fff"><b>🎥 Video Ya Gereji</b><br><a href="${gerejiPics.video}" target="_blank" style="color:#ffcc00">${gerejiPics.video}</a></div>` : '';
+}
+function blockNamba(){ let n=el('block_namba').value.trim(); if(!n){ alert('Weka Namba!'); return; } blocked.push(n); dbAdmin.update({ blocked:blocked }); el('block_namba').value=''; alert('✅ Namba '+n+' Imeblockiwa!'); onyeshaBlocked(); }
+function onyeshaBlocked(){ if(el('blockedList')) el('blockedList').innerHTML = blocked.length ? '🚫 Wali-oblockiwa: '+blocked.join(', ') : 'Hakuna aliyeblockiwa'; }
+function washaZimaHuduma(id,sasa){ if(!isAdmin) return; let mpya=!sasa; dbHuduma.child(id).update({ active:mpya }).then(()=> alert(mpya?'✅ AMEWASHWA':'⛔ AMEZIMWA')); }
+function washaZimaTangazo(id,sasa){ if(!isAdmin) return; let mpya=!sasa; dbAds.child(id).update({ active:mpya }).then(()=> alert(mpya?'✅ LIMEWASHWA':'⛔ LIMEZIMWA')); }
+function washaZimaMnunuzi(id,sasa){ if(!isAdmin) return; let mpya=!sasa; dbBuy.child(id).update({ active:mpya }).then(()=> alert(mpya?'✅ AMEWASHWA':'⛔ AMEZIMWA')); }
+function futaTangazo(id){ if(!isAdmin) return; if(!confirm('Futa Tangazo Hili Kabisa?')) return; dbAds.child(id).remove().then(()=> alert('✅ Tangazo Limefutwa')); }
+function futaMnunuzi(id){ if(!isAdmin) return; if(!confirm('Futa Mnunuzi Huyu Kabisa?')) return; dbBuy.child(id).remove().then(()=> alert('✅ Amefutwa')); }
+function futaHuduma(id){ if(!isAdmin) return; if(!confirm('Futa Mtoa Huduma Huyu Kabisa?')) return; dbHuduma.child(id).remove().then(()=> alert('✅ Mtoa Huduma Amefutwa')); }
+function futaCode(id){ if(!isAdmin) return; if(!confirm('Futa CODE Hii?')) return; dbCodes.child(id).remove().then(()=> alert('✅ CODE Imefutwa')); }
+function onyeshaAdmin(){
+  if(!isAdmin) return;
+  if(!el('freeSasa')) return;
+  el('freeSasa').innerText=sikuFree;
+  el('adminCodeList').innerHTML=codes.length?codes.map(c=> `<div class="admin-card"><b style="font-size:18px;color:#00a651">${c.code}</b> ${c.used?'<span class="badge-off">✅ IMESHATUMIKA</span>':'<span class="badge-on">🟢 MPYA - SYSTEM</span>'}<br>👤 ${c.jina} | 📞 ${c.simu}<br>📦 ${c.aina} | 💰 ${c.bei} TZS | Trans: ${c.trans||''}<br>📅 ${new Date(c.time).toLocaleDateString('sw-TZ')}<br><button class="btn-red" style="padding:8px;margin-top:6px" onclick="futaCode('${c.id}')">🗑️ FUTA CODE</button></div>`).join(''):'Hakuna CODE';
+  el('adminHudumaList').innerHTML=hudumas.length?hudumas.map(h=>{ let start=h.time||Date.now(); let end=start+(sikuFree*24*60*60*1000); let endDate=new Date(end).toLocaleDateString('sw-TZ'); let zimebaki=Math.ceil((end-Date.now())/(24*60*60*1000)); let freeImeishaH=zimebaki<0; let active=h.active!==false; let haliBadge=active?'<span class="badge-on">🟢 IMEWASHWA</span>':'<span class="badge-off">🔴 IMEZIMWA</span>'; let freeBadge=freeImeishaH?'<span class="badge-off">⏰ FREE IMEISHA</span>':'<span class="badge-free">🎁 FREE - Zimebaki '+zimebaki+' Siku</span>'; return `<div class="admin-card"><b>🛠️ ${h.jina}</b> ${haliBadge} ${freeBadge}<br>📞 ${h.simu}<br>📍 ${h.mahali||''}<br>📅 ${new Date(start).toLocaleDateString('sw-TZ')} | ⏰ ${endDate}<div class="switch-row"><button class="${active?'btn-on':'btn-on-inactive'}" onclick="washaZimaHuduma('${h.id}', ${active})">🟢 WASHA</button><button class="${!active?'btn-off':'btn-off-inactive'}" onclick="washaZimaHuduma('${h.id}', ${active})">🔴 ZIMA</button><button style="background:#eee" onclick="futaHuduma('${h.id}')">🗑️ FUTA</button></div></div>`; }).join(''):'Hakuna watoa huduma';
+  el('adminAdsList').innerHTML=matangazo.length?matangazo.map(a=>{ let active=a.active!==false; let badge=active?'<span class="badge-on">🟢 IMEWASHWA</span>':'<span class="badge-off">🔴 IMEZIMWA</span>'; return `<div class="admin-card"><b>${a.aina} - ${a.jina}</b> ${badge}<br>📞 ${a.simu} | 💰 ${a.bei||''} | 📍 ${a.mahali||''} ${a.code?'| 🔑 CODE: '+a.code:''}<div class="switch-row"><button class="${active?'btn-on':'btn-on-inactive'}" onclick="washaZimaTangazo('${a.id}', ${active})">🟢 WASHA</button><button class="${!active?'btn-off':'btn-off-inactive'}" onclick="washaZimaTangazo('${a.id}', ${active})">🔴 ZIMA</button><button style="background:#eee" onclick="futaTangazo('${a.id}')">🗑️ FUTA</button></div></div>`; }).join(''):'Hakuna matangazo';
+  el('adminBuyList').innerHTML=wanunuzi.length?wanunuzi.map(w=>{ let active=w.active!==false; let badge=active?'<span class="badge-on">🟢 IMEWASHWA</span>':'<span class="badge-off">🔴 IMEZIMWA</span>'; return `<div class="admin-card"><b>${w.jina}</b> ${badge}<br>📞 ${w.simu} | Anataka: ${w.nataka}<div class="switch-row"><button class="${active?'btn-on':'btn-on-inactive'}" onclick="washaZimaMnunuzi('${w.id}', ${active})">🟢 WASHA</button><button class="${!active?'btn-off':'btn-off-inactive'}" onclick="washaZimaMnunuzi('${w.id}', ${active})">🔴 ZIMA</button><button style="background:#eee" onclick="futaMnunuzi('${w.id}')">🗑️ FUTA</button></div></div>`; }).join(''):'Hakuna wanunuzi';
+  ['sokoni','vifaa','godauni','huduma','maduka','oda','usafiri','hoteli'].forEach(k=>{
+    if(el('bei_'+k)) el('bei_'+k).value=beiMap[k];
+    if(el('bure_'+k)){ if(bureMap[k]) el('bure_'+k).classList.add('active-bure'); else el('bure_'+k).classList.remove('active-bure'); }
+    if(el('hali_'+k)) el('hali_'+k).innerText = bureMap[k] ? (currentLang==='en' ? 'Now: FREE' : 'Sasa: BURE') : (currentLang==='en' ? 'Now: PAY - '+beiMap[k]+' TZS' : 'Sasa: LIPIA - '+beiMap[k]+' TZS');
+  });
+  for(let i=1;i<=4;i++){
+    if(el('malipo'+i+'_namba')) el('malipo'+i+'_namba').value=malipoMap[i].namba||'';
+    if(el('malipo'+i+'_jina')) el('malipo'+i+'_jina').value=malipoMap[i].jina||'';
+    let btn=el('malipo'+i+'Btn'); if(btn){ btn.className=malipoMap[i].on?'toggle-on':'toggle-off'; btn.innerText=malipoMap[i].on?'🟢 ON':'🔴 OFF'; }
+  }
+}
+function funguaPay(data, type, bei, ref, sehemu){
+  pendingData=data; pendingType=type; pendingBei=bei; pendingRef=ref; autoCode='';
+  el('payBei').innerText=bei; el('payAina').innerText='Kwa ' + type + ' - Bei: ' + bei + ' TZS';
+  let malipoHtml = Object.values(malipoMap).filter(m=>m.on && m.namba).map(m=> `📱 ${m.namba} - ${m.jina}`).join('<br>');
+  if(el('payMalipoList')) el('payMalipoList').innerHTML = malipoHtml ? '<b>Lipa Kwa Moja Ya Hizi:</b><br>'+malipoHtml : '';
+  el('payStep1').style.display='block'; el('payStep2').style.display='none';
+  el('pay_trans').value=''; el('pay_simu').value=''; el('pay_code').value='';
+  el('payModal').classList.add('open');
+}
+function fungaPay(){ el('payModal').classList.remove('open'); pendingData=null; autoCode=''; }
+function nimelipaTengenezaCode(){
+  let trans=el('pay_trans').value.trim(), simu=el('pay_simu').value.trim();
+  if(!trans || trans.length < 4){ alert('Weka Namba Ya Muamala Sahihi!'); return; }
+  if(!simu || simu.length < 9){ alert('Weka Namba Uliyotumia Kulipa!'); return; }
+  autoCode='FOR-'+Math.floor(1000+Math.random()*9000);
+  let codeData={ code:autoCode, jina:user?user.jina:'', simu:simu, aina:pendingType, bei:pendingBei, trans:trans, used:false, auto:true, time:Date.now() };
+  dbCodes.push(codeData).then(()=>{
+    el('autoCodeShow').innerText=autoCode;
+    el('payStep1').style.display='none';
+    el('payStep2').style.display='block';
+    el('pay_code').value=autoCode;
+    alert('✅ SYSTEM IMETENGENEZA CODE YAKO: '+autoCode);
+  });
+}
+function nakiliCode(){ if(!autoCode) return; navigator.clipboard.writeText(autoCode).then(()=> alert('✅ CODE Imenakiliwa: '+autoCode)); el('pay_code').value=autoCode; }
+function thibitishaCode(){
+  let code=el('pay_code').value.trim().toUpperCase();
+  if(!code){ alert('Jaza CODE Kwanza!'); return; }
+  let found=codes.find(c=> c.code.toUpperCase()===code);
+  if(!found && code===autoCode){
+    pendingData.code=code; pendingData.lipia=pendingBei; pendingData.payTime=Date.now(); pendingData.trans=el('pay_trans').value.trim();
+    pendingRef.push(pendingData).then(()=>{ alert('✅ CODE Sahihi! Tangazo Limetumwa!'); fungaPay(); el('pay_code').value=''; });
+    return;
+  }
+  if(!found){ alert('❌ CODE Hii Siyo Sahihi!'); return; }
+  if(found.used){ alert('❌ CODE Hii Imeshatumika!'); return; }
+  pendingData.code=code; pendingData.lipia=pendingBei; pendingData.payTime=Date.now(); pendingData.trans=el('pay_trans').value.trim();
+  pendingRef.push(pendingData).then(()=>{
+    dbCodes.child(found.id).update({ used:true, usedBy:user?user.jina:'', usedTime:Date.now() });
+    alert('✅ CODE Sahihi! Tangazo Limetumwa!');
+    fungaPay(); el('pay_code').value='';
+  });
+}
+function jaribuKutumaBilaMalipo(data, type, bei, ref, sehemu){
+  if(bureMap[sehemu]){ ref.push(data).then(()=> alert('✅ Imetumwa!')); return true; }
+  if(freeImeisha()){ funguaPay(data, type, bei, ref, sehemu); return false; }
+  ref.push(data).then(()=> alert('✅ Imetumwa!'));
+  return true;
+}
+function tuma(aina){
+  if(!hitajiReg()) return;
+  let d={ aina:aina, time:Date.now(), picha:pichaData.MAZAO||'', active:true };
+  if(aina==='MAZAO'){ d.jina=el('jina').value.trim(); d.simu=el('simu').value.trim(); d.mbegu=el('mbegu').value; d.kiasi=el('kiasi').value; d.kipimo=el('kipimo').value; d.bei=el('bei').value; d.mahali=el('godauni').value; if(!d.jina||!d.simu||!d.kiasi||!d.bei){ alert('Jaza Jina, Simu, Kiasi, Bei!'); return; } }
+  if(aina==='NAFAKA'){ d.jina=el('nf_jina').value.trim(); d.simu=el('nf_simu').value.trim(); d.kiasi=el('nf_kiasi').value; d.kipimo=el('nf_kipimo').value; d.bei=el('nf_bei').value; d.mahali=el('nf_mahali').value; }
+  if(aina==='MIFUGO'){ d.jina=el('mf_jina').value.trim(); d.simu=el('mf_simu').value.trim(); d.bei=el('mf_bei').value; }
+  if(aina==='VIWANJA'||aina==='MASHAMBA'){ d.jina='Mtumiaji'; d.simu=user.simu; }
+  if(blocked.includes(d.simu)){ alert('🚫 Namba Hii Imeblockiwa!'); return; }
+  jaribuKutumaBilaMalipo(d, 'Tangazo La SOKONI ('+aina+')', beiMap.sokoni, dbAds, 'sokoni');
+}
+function tumaNunua(){
+  if(!hitajiReg()) return;
+  let d={ jina:el('jina2').value.trim(), simu:el('simu2').value.trim(), nataka:el('nataka').value.trim(), bei:el('bei2').value, mahali:el('natakaMahali').value, time:Date.now(), active:true };
+  if(!d.jina||!d.simu||!d.nataka){ alert('Jaza Jina, Simu, Unataka Nini!'); return; }
+  jaribuKutumaBilaMalipo(d, 'NINATAKA KUNUNUA', beiMap.sokoni, dbBuy, 'sokoni');
+}
+function tumaVifaa(){
+  if(!hitajiReg()) return;
+  let d={ jina:el('vf_jina').value.trim(), simu:el('vf_simu').value.trim(), chombo:el('vf_chombo').value.trim(), bei:el('vf_bei').value, mahali:el('vf_mahali').value, picha:pichaData.VIFAA||'', time:Date.now(), active:true };
+  if(!d.jina||!d.simu||!d.chombo||!d.bei){ alert('Jaza Zote!'); return; }
+  jaribuKutumaBilaMalipo(d, 'Tangazo La VIFAA', beiMap.vifaa, dbVifaa, 'vifaa');
+}
+function tumaGodauni(){
+  if(!hitajiReg()) return;
+  let d={ jina:el('gd_jina').value.trim(), simu:el('gd_simu').value.trim(), mashine:el('gd_mashine').value.trim(), bei:el('gd_bei').value, uwezo:el('gd_uwezo').value, mahali:el('gd_mahali').value, picha:pichaData.GODAUNI||'', time:Date.now(), active:true };
+  if(!d.jina||!d.simu||!d.mashine||!d.bei){ alert('Jaza Zote!'); return; }
+  jaribuKutumaBilaMalipo(d, 'Tangazo La GODAUNI', beiMap.godauni, dbGodauni, 'godauni');
+}
+function tumaHuduma(){
+  if(!hitajiReg()) return;
+  let d={ jina:el('h_jina').value, simu:el('h_simu').value, mahali:el('h_mahali').value, spare:el('h_spare').value, bei:el('h_bei').value, time:Date.now(), active:true };
+  if(bureMap.huduma){ dbHuduma.push(d).then(()=> alert('✅ Umejisajili!')); return; }
+  if(freeImeisha()){ funguaPay(d, 'Mtoa Huduma - Ada Ya Mwezi', beiMap.huduma, dbHuduma, 'huduma'); return; }
+  dbHuduma.push(d).then(()=> alert('✅ Umejisajili!'));
+}
+function tumaDuka(){ if(!hitajiReg()) return; dbMaduka.push({ jina:el('d_jina').value, simu:el('d_simu').value, mahali:el('d_mahali').value, bidhaa:el('d_bidhaa').value, time:Date.now(), active:true }).then(()=> alert('✅ Duka Limejisajili!')); }
+function tumaOda(){ if(!hitajiReg()) return; dbOda.push({ jina:el('o_jina').value, simu:el('o_simu').value, ekari:el('o_ekari').value, mahali:el('o_mahali').value, time:Date.now(), active:true }).then(()=> alert('✅ Oda Imetumwa!')); }
+function tumaUsafiri(){ if(!hitajiReg()) return; dbUsafiri.push({ jina:el('u_jina').value, simu:el('u_simu').value, mahali:el('u_mahali').value, bei:el('u_bei').value, time:Date.now(), active:true }).then(()=> alert('✅ Chombo Kimejisajili!')); }
+function tumaHoteli(){ if(!hitajiReg()) return; dbHoteli.push({ jina:el('ho_jina').value, simu:el('ho_simu').value, mahali:el('ho_mahali').value, bei:el('ho_bei').value, time:Date.now(), active:true }).then(()=> alert('✅ Hoteli Imejisajili!')); }
+function hifadhiSetting(){ let j=el('set_jina').value, s=el('set_simu').value, m=el('set_mahali').value, n=el('set_notif').value; localStorage.setItem('forus_setting',JSON.stringify({ jina:j, simu:s, mahali:m, notif:n })); localStorage.setItem('forus_lang',el('set_lang').value); applyLang(el('set_lang').value); alert('✅ Setting Imehifadhiwa!'); }
+function tokaApp(){ if(confirm('Toka Kwenye App?')){ localStorage.removeItem('forus_user_v2'); user=null; alert('Umetoka!'); location.reload(); } }
+function onyesha(){
+  let yanayoonekana=matangazo.filter(a=> a.active!==false);
+  el('list').innerHTML=yanayoonekana.length?yanayoonekana.map(a=> `<div class="ad"><b>${a.aina} - ${a.mbegu||a.chombo||''}</b><br>👤 ${a.jina}<br>📞 ${a.simu}<br>📦 Kiasi: <b>${a.kiasi||''} ${a.kipimo||''}</b><br>💰 <b>${a.bei}</b><br>📍 ${a.mahali||''}${a.picha?`<img src="${a.picha}" class="ad-img">`:''}<div class="flex" style="margin-top:8px"><button class="call" onclick="window.location.href='tel:${a.simu}'">📞 PIGA</button><button class="nego" onclick="window.open('https://wa.me/255${String(a.simu).replace(/^0/,'')}','_blank')">💬 WHATSAPP</button></div></div>`).join(''):'<div class="card">Hakuna tangazo bado!</div>';
+  el('count').innerText=yanayoonekana.length;
+  let wanunuziWanaoonekana=wanunuzi.filter(w=> w.active!==false);
+  el('listNunua').innerHTML=wanunuziWanaoonekana.length?wanunuziWanaoonekana.map(w=> `<div class="ad"><b>🙏 ${w.jina}</b><br>📞 ${w.simu}<br>Anataka: ${w.nataka}<br>💰 ${w.bei||''}<br>📍 ${w.mahali||''}</div>`).join(''):'<div class="card">Hakuna wanunuzi.</div>';
+  if(isAdmin) onyeshaAdmin();
+  updateFreeUI();
+}
+dbAds.on('value',s=>{ matangazo=[]; s.forEach(c=>{ let v=c.val(); v.id=c.key; matangazo.unshift(v); }); onyesha(); });
+dbBuy.on('value',s=>{ wanunuzi=[]; s.forEach(c=>{ let v=c.val(); v.id=c.key; wanunuzi.unshift(v); }); onyesha(); });
+dbVifaa.on('value',s=>{ vifaas=[]; s.forEach(c=>{ let v=c.val(); v.id=c.key; vifaas.unshift(v); }); el('listVifaa').innerHTML=vifaas.map(a=> `<div class="ad"><b>🚜 ${a.chombo}</b><br>👤 ${a.jina}<br>📞 ${a.simu}<br>📍 ${a.mahali}<br>💰 ${a.bei}${a.picha?`<img src="${a.picha}" class="ad-img">`:''}</div>`).join(''); });
+dbGodauni.on('value',s=>{ godaunis=[]; s.forEach(c=>{ let v=c.val(); v.id=c.key; godaunis.unshift(v); }); el('listGodauni').innerHTML=godaunis.map(a=> `<div class="ad"><b>🏭 ${a.mashine}</b><br>👤 ${a.jina}<br>📞 ${a.simu}<br>📍 ${a.mahali}<br>💰 ${a.bei} - Kwa Kg / Tani${a.picha?`<img src="${a.picha}" class="ad-img">`:''}</div>`).join(''); });
+dbHuduma.on('value',s=>{ hudumas=[]; s.forEach(c=>{ let v=c.val(); v.id=c.key; hudumas.unshift(v); }); let wanaoonekana=hudumas.filter(h=>{ let end=(h.time||Date.now())+(sikuFree*24*60*60*1000); return h.active!==false && Date.now()<end; }); el('listHuduma').innerHTML=wanaoonekana.map(a=> `<div class="ad"><b>🛠️ ${a.jina}</b><br>📞 ${a.simu}<br>📍 ${a.mahali}<br>${a.spare||''} - ${a.bei||''}</div>`).join('') || '<div class="card">Hakuna watoa huduma waliowashwa.</div>'; if(isAdmin) onyeshaAdmin(); });
+dbMaduka.on('value',s=>{ madukas=[]; s.forEach(c=>{ let v=c.val(); madukas.unshift(v); }); el('listMaduka').innerHTML=madukas.map(a=> `<div class="ad"><b>🏪 ${a.jina}</b><br>📞 ${a.simu}<br>📍 ${a.mahali}<br>${a.bidhaa||''}</div>`).join(''); });
+dbOda.on('value',s=>{ odas=[]; s.forEach(c=>{ let v=c.val(); odas.unshift(v); }); el('listOda').innerHTML=odas.map(a=> `<div class="ad"><b>📦 ${a.jina}</b><br>📞 ${a.simu}<br>Ekari: ${a.ekari}<br>📍 ${a.mahali}</div>`).join(''); });
+dbUsafiri.on('value',s=>{ usafiris=[]; s.forEach(c=>{ let v=c.val(); usafiris.unshift(v); }); el('listVyombo').innerHTML=usafiris.map(a=> `<div class="ad"><b>🚐 ${a.jina}</b><br>📞 ${a.simu}<br>📍 ${a.mahali}<br>💰 ${a.bei}</div>`).join(''); });
+dbHoteli.on('value',s=>{ hotelis=[]; s.forEach(c=>{ let v=c.val(); hotelis.unshift(v); }); el('listHoteli').innerHTML=hotelis.map(a=> `<div class="ad"><b>🏨 ${a.jina}</b><br>📞 ${a.simu}<br>📍 ${a.mahali}<br>💰 ${a.bei}</div>`).join(''); });
+dbSettings.on('value',s=>{ let v=s.val()||{}; if(v.beiTangazo) beiMap.sokoni=v.beiTangazo; if(v.beiHuduma) beiMap.huduma=v.beiHuduma; if(v.beiVifaa) beiMap.vifaa=v.beiVifaa; if(v.beiGodauni) beiMap.godauni=v.beiGodauni; if(v.sikuFree!==undefined) sikuFree=v.sikuFree; if(isAdmin) onyeshaAdmin(); updateFreeUI(); });
+dbCodes.on('value',s=>{ codes=[]; s.forEach(c=>{ let v=c.val(); v.id=c.key; codes.unshift(v); }); if(isAdmin) onyeshaAdmin(); });
+dbAdmin.on('value',s=>{
+  let v=s.val()||{};
+  if(v.tangazoWote){ el('tangazoWoteBar').style.display='block'; el('tangazoWoteText').innerText=v.tangazoWote; if(el('tangazoWoteInput')) el('tangazoWoteInput').value=v.tangazoWote; } else { el('tangazoWoteBar').style.display='none'; }
+  if(v.beiMap) beiMap={ ...beiMap, ...v.beiMap };
+  if(v.bureMap) bureMap={ ...bureMap, ...v.bureMap };
+  if(v.malipo) malipoMap={ ...malipoMap, ...v.malipo };
+  if(v.blocked) blocked=v.blocked;
+  if(v.gerejiPics) gerejiPics={ ...gerejiPics, ...v.gerejiPics };
+  if(isAdmin) onyeshaAdmin(); onyeshaPichaGereji(); onyeshaBlocked(); updateFreeUI();
+});
+try{ let st=JSON.parse(localStorage.getItem('forus_setting')||'{}'); if(st.jina) el('set_jina').value=st.jina; if(st.simu) el('set_simu').value=st.simu; if(st.mahali) el('set_mahali').value=st.mahali; if(st.notif) el('set_notif').value=st.notif; }catch(e){}
+applyLang(localStorage.getItem('forus_lang')||'sw');
+updateFreeUI();
+</script>
+</body>
+</html>
